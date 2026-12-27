@@ -98,12 +98,19 @@ header .wrap{pointer-events:auto;border-radius:99px;padding:0 8px 0 20px;height:
 header .wrap,.dock{background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.56));-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%);box-shadow:inset 0 1px .5px #fff,inset 1px 0 .5px -.5px #fff,inset 0 -10px 16px -14px #fff,0 0 0 .5px rgba(4,4,4,.1),0 10px 28px -10px rgba(4,4,4,.24)}
 .hero{padding-top:calc(env(safe-area-inset-top) + 100px)}
 section{scroll-margin-top:80px}
-.cost{background:var(--magenta);color:#fff}
+.cost{color:#fff;background:radial-gradient(60% 90% at 100% 0%,#D92B87 0%,rgba(217,43,135,0) 70%),radial-gradient(55% 75% at 45% 118%,#A80A6A 0%,rgba(168,10,106,0) 75%),linear-gradient(118deg,#2C031B 0%,#7D034B 46%,#C40474 100%)}
 .cost .wrap{display:grid;gap:36px;padding-block:72px}
 .cost h2{max-width:14em}
 .sum output{display:block;font-weight:600;font-size:clamp(4.6rem,16vw,11rem);line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .sum p{font-size:1.35rem;margin-top:14px}
-.dials{display:grid;gap:12px;max-width:480px}
+.dials{display:grid;gap:12px;max-width:500px;width:100%;padding:26px 24px 28px;border-radius:32px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px .5px rgba(255,255,255,.65),inset 1px 0 .5px -.5px rgba(255,255,255,.5),inset 0 -12px 18px -15px rgba(255,255,255,.55),0 18px 40px -20px rgba(30,0,18,.7)}
+.name{position:relative;overflow:hidden;color:#fff;min-height:min(820px,92svh);display:flex;align-items:flex-end;background:#15080f}
+.name>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 22%}
+.name .wrap{position:relative;padding-block:28px}
+.name .glass{max-width:560px;padding:26px 26px 28px;border-radius:32px;background:linear-gradient(180deg,rgba(38,8,24,.42),rgba(38,8,24,.6))}
+.name h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.name p{font-size:1.15rem;margin-top:14px;max-width:44ch}
 .dials label{display:flex;justify-content:space-between;font-size:1.1rem}
 .dials label+input+label{margin-top:12px}
 .dials p{margin-top:18px;font-size:1.1rem;font-weight:500}
@@ -124,9 +131,10 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 .dock{position:fixed;z-index:6;left:50%;bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));translate:-50% 140px;display:flex;gap:8px;padding:7px;border-radius:99px;transition:translate .5s cubic-bezier(.3,1.35,.5,1);visibility:hidden}
 .past .dock{translate:-50% 0;visibility:visible}
 .dock .btn{white-space:nowrap}.dock .wa{width:52px;padding:0;justify-content:center;background:rgba(4,4,4,.07);color:var(--ink)}.dock .wa svg{margin:0}
-@media(min-width:860px){.dock{display:none}.cost .wrap{grid-template-columns:1.35fr 1fr;align-items:end;padding-block:110px}.cost h2{grid-column:1/-1}.faq .wrap{grid-template-columns:1fr 1.3fr;padding-block:110px}}
+@media(min-width:860px){.dock{display:none}.cost .wrap{grid-template-columns:1.35fr 1fr;align-items:end;padding-block:110px}.cost h2{grid-column:1/-1}.name{min-height:720px;align-items:center;background:radial-gradient(60% 90% at 0% 100%,#A80A6A 0%,rgba(168,10,106,0) 72%),linear-gradient(118deg,#7D034B 0%,#2C031B 60%)}.name .wrap{padding-block:64px}.name>img{left:auto;right:0;width:56%;object-position:50% 20%}.faq .wrap{grid-template-columns:1fr 1.3fr;padding-block:110px}}
 @media(prefers-reduced-motion:reduce){.dock,.faq summary::after{transition:none}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){header .wrap,.dock{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){header .wrap,.dock{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.74))}.name .glass{background:linear-gradient(180deg,rgba(38,8,24,.6),rgba(38,8,24,.74))}}
+@media(prefers-contrast:more){header .wrap,.dock{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.glass{background:#4d0630;-webkit-backdrop-filter:none;backdrop-filter:none}.name .glass{background:#260818}}
 </style>
 </head>
 <body>
@@ -146,11 +154,11 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
  <div><h1>Do you know what your salon made today?</h1>
  <p>Beyoula is the salon app for Ghana. Bookings, MoMo and cash, clients and staff pay, all on your phone.</p>
  <div class="btns"><a class="btn" href="/crm/login?demo">Try the app</a><a class="btn line" data-wa href="#"><svg><use href="#chat"/></svg>WhatsApp</a></div></div>
- <div class="phone"><div class="bezel"><img src="img/home.jpg" width="804" height="1748" alt="Beyoula home screen with today's sales and bookings to confirm"><svg aria-hidden="true"><use href="#ios"/></svg></div></div>
+ <div class="phone"><div class="bezel"><img src="img/home.jpg" width="804" height="1748" alt="Beyoula dashboard with today's sales, the month as a graph, profit and best day"><svg aria-hidden="true"><use href="#ios"/></svg></div></div>
 </section>
 <section class="cost" aria-labelledby="cost-h"><div class="wrap"><h2 id="cost-h">When a client books and doesn’t come, you pay.</h2>
  <div class="sum"><output for="missed price" id="lost">₵26,000</output><p>gone in a year</p></div>
- <div class="dials">
+ <div class="dials glass">
   <label for="missed"><span>Missed bookings a week</span><b id="missed-v">2</b></label><input id="missed" type="range" min="1" max="10" value="2">
   <label for="price"><span>Your usual price</span><b id="price-v">₵250</b></label><input id="price" type="range" min="50" max="1000" step="50" value="250">
   <p>With Beyoula you take a deposit when they book, and remind them the day before.</p>
@@ -170,6 +178,10 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/sale.jpg" width="804" height="1748" alt="New sale screen with photos of salon services and prices in cedis"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>New sale<span>Tap, charge, send the receipt</span></figcaption></figure>
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/clients.jpg" width="804" height="1748" alt="Client list with total spent"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Clients<span>What they had, what they spent</span></figcaption></figure>
  </div></section>
+<section class="name" aria-labelledby="name-h"><img loading="lazy" src="img/welcome.jpg" width="1400" height="1750" alt="Woman with short natural hair and glowing makeup looking straight ahead">
+ <div class="wrap"><div class="glass"><h2 id="name-h">The chair turns. She sees herself.</h2>
+ <p>That moment is Beyoula. Say it <span style="white-space:nowrap">be-YOU-la</span>. “Be you” is what every client should feel when she looks in the mirror.</p>
+ <p>Be you, beautifully.</p></div></div></section>
 <section class="who wrap"><h2>For every kind of beauty business.</h2><div class="people">
  <figure><img loading="lazy" src="img/knotless-braids.jpg" alt="Smiling woman with long knotless braids"><figcaption>Hair salons</figcaption></figure>
  <figure><img loading="lazy" src="img/fade-and-beard-trim.jpg" alt="Smiling man with a fresh fade in a barber's cape"><figcaption>Barber shops</figcaption></figure>
