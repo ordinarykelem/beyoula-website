@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /crm
+Allow: /
+
+Sitemap: https://beyoula.app/sitemap.xml

@@ -1,17 +1,103 @@
 {
+  "id": "/crm/",
   "name": "Beyoula",
   "short_name": "Beyoula",
-  "description": "Bookings, sales and clients for salons and studios",
-  "start_url": "/crm",
+  "description": "Run your salon from your phone: bookings, payments, clients and staff pay.",
+  "lang": "en-GH",
+  "start_url": "/crm/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#F4ECEC",
-  "theme_color": "#040404",
+  "orientation": "any",
+  "background_color": "#F6F5F5",
+  "theme_color": "#F6F5F5",
+  "categories": [
+    "business",
+    "beauty"
+  ],
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New sale",
+      "url": "/crm/pos/",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "url": "/crm/calendar/",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "url": "/crm/clients/",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Money",
+      "url": "/crm/reports/",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/img/home.jpg",
+      "sizes": "804x1748",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/img/sale.jpg",
+      "sizes": "804x1748",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/img/calendar.jpg",
+      "sizes": "804x1748",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/img/money.jpg",
+      "sizes": "804x1748",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
     }
   ]
 }
