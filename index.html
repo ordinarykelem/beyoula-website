@@ -97,7 +97,7 @@ h2{text-wrap:balance}
 header{position:fixed;inset:0 0 auto;background:none;border:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
 header .wrap{pointer-events:auto;border-radius:99px;padding:0 8px 0 20px;height:56px;max-width:1120px;width:100%}
 header .wrap,.dock{background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.56));-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%);box-shadow:inset 0 1px .5px #fff,inset 1px 0 .5px -.5px #fff,inset 0 -10px 16px -14px #fff,0 0 0 .5px rgba(4,4,4,.1),0 10px 28px -10px rgba(4,4,4,.24)}
-.hero{padding-top:calc(env(safe-area-inset-top) + 100px)}
+.hero{padding-top:72px}
 section{scroll-margin-top:80px}
 .cost{color:#fff;background:radial-gradient(60% 90% at 100% 0%,#D92B87 0%,rgba(217,43,135,0) 70%),radial-gradient(55% 75% at 45% 118%,#A80A6A 0%,rgba(168,10,106,0) 75%),linear-gradient(118deg,#2C031B 0%,#7D034B 46%,#C40474 100%)}
 .cost .wrap{display:grid;gap:36px;padding-block:72px}
@@ -138,9 +138,9 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 @media(prefers-contrast:more){header .wrap,.dock{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.glass{background:#4d0630;-webkit-backdrop-filter:none;backdrop-filter:none}.name .glass{background:#260818}}
 h1 em{color:var(--magenta);font-style:italic;letter-spacing:-.045em;padding-right:.04em}
 /* The page turns blush behind the phone instead of stopping at white. */
-#top{background:radial-gradient(900px 760px at 84% 380px,#F3CFDF 0%,rgba(243,207,223,0) 72%),#fff}
+#day{background:radial-gradient(900px 760px at 84% 380px,#F3CFDF 0%,rgba(243,207,223,0) 72%),#fff}
 .swap{border-top:0}.swap,.who,.faq,.start{background:#fff}.start{border-top-color:var(--line)}
-@media(max-width:859px){#top{background:radial-gradient(130% 620px at 50% 800px,#F3CFDF 0%,rgba(243,207,223,0) 74%),#fff}}
+@media(max-width:859px){#day{background:radial-gradient(130% 620px at 50% 800px,#F3CFDF 0%,rgba(243,207,223,0) 74%),#fff}}
 /* A phone with real depth: the front, and twelve thin layers for the metal edge. It always faces you. */
 .stage{position:relative;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
 .stage::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-34px;width:min(270px,66vw);height:34px;translate:-50% 0;border-radius:50%;background:rgba(74,0,42,.38);filter:blur(20px)}
@@ -173,6 +173,9 @@ button.btn,.hear{font-family:inherit;border:0;cursor:pointer}
 #play{min-width:206px}.playing .dock{opacity:0;visibility:hidden}
 .say{font-weight:600;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;opacity:0}.say em{color:var(--magenta);padding-right:.04em}.say span{display:block;animation:say .45s cubic-bezier(.2,.8,.2,1) both}@keyframes say{from{opacity:0;transform:translateY(.35em)}}
 .playing .say{opacity:1}.ctl{display:none}
+/* The opening: a tap anywhere on it says the name. */
+.name{cursor:pointer;-webkit-tap-highlight-color:transparent}.name .glass{width:100%}
+@media(max-width:859px) and (max-height:700px){.name{min-height:97svh}.name .wrap{padding-block:14px}.name .glass{padding:12px 22px 18px}.name p{margin-top:6px;font-size:1.05rem}.hear{margin-top:12px}}
 .playing .glare{opacity:0}
 @media(max-width:859px){.hero .btns{transition:opacity .3s}.playing .hero .btns{opacity:0;pointer-events:none}.stage{transform-origin:50% 0;transition:scale .6s cubic-bezier(.3,1,.4,1)}.playing .stage{scale:var(--fit,1)}.say{height:0;font-size:min(2rem,8vw);text-align:center;display:grid;align-items:end;justify-items:center;transition:height .6s cubic-bezier(.3,1,.4,1)}.playing .say{height:2.3em;margin-top:26px}.playing .hero{gap:26px}
 .playing .ctl{display:inline-flex;position:absolute;z-index:3;left:50%;bottom:-24px;translate:-50% 0;align-items:center;gap:9px;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer;box-shadow:0 0 0 1px rgba(4,4,4,.08),0 12px 26px -8px rgba(70,0,40,.45)}.ctl svg{width:20px;height:20px}}
@@ -193,9 +196,14 @@ button.btn,.hear{font-family:inherit;border:0;cursor:pointer}
 <rect y="814" width="402" height="60" fill="url(#fade)" mask="url(#dock)"/><rect x="131.5" y="861" width="139" height="5" rx="2.5" fill="#040404"/></symbol></svg>
 <header><div class="wrap"><a class="logo" href="#top" aria-label="Beyoula"><svg viewBox="0 0 38 39"><use href="#mark"/></svg><span>be<b>you</b>la</span></a><a class="btn small" href="/crm/login?demo">Try it</a></div></header>
 <main id="top">
-<section class="hero wrap">
+<section class="name" aria-labelledby="name-h"><img fetchpriority="high" srcset="img/welcome-900.jpg 900w,img/welcome.jpg 1400w" sizes="(min-width:860px) 66vw,100vw" src="img/welcome.jpg" width="1400" height="1750" alt="Woman with short natural hair and glowing makeup looking straight ahead">
+ <div class="wrap"><div class="glass"><h2 id="name-h"><svg class="ink" viewBox="0 0 825 215" role="img" aria-label="Be you, beautifully."><defs><mask id="inkm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1100" height="320"><path d="M37 96L47 72L62 62L46 100L37 148L75 58L86 56L46 152L57 152L97 56L108 56L68 152L80 150L119 57L128 61L93 146L106 140L136 68L134 100L119 136L128 140L145 99L156 100L139 140L151 137L160 116L187 104L154 183L165 184L198 104L206 111L176 184L190 176L217 111L234 98L212 149L226 143L245 97L256 97L237 143L250 137L264 104L276 102L260 140L271 140L281 117L298 102L281 143L292 143L309 102L313 118L304 140L308 158L318 133L377 72L347 142L358 144L390 67L387 100L369 144L381 140L397 102L409 101L394 135L403 140L420 99L431 99L414 140L426 139L442 100L454 97L436 140L448 138L465 97L473 104L458 140L469 140L485 102L490 117L480 140L490 143L509 98L522 94L501 143L512 143L540 76L543 95L523 143L536 139L559 84L570 84L546 140L558 139L574 101L600 65L563 153L574 153L612 63L623 63L590 140L601 140L610 119L628 102L611 143L622 143L648 82L665 67L635 139L645 140L676 67L686 70L657 139L667 140L698 67L709 67L661 181L671 184L704 104L712 113L682 184L694 180L723 111L732 116L712 164L733 140L743 116L747 133L744 140" fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/></mask></defs><text x="40" y="140" font-family="'Ms Madi',cursive" font-size="120" font-weight="400" letter-spacing="0" style="letter-spacing:0;font-weight:400" fill="currentColor" stroke="currentColor" stroke-width="1.4" mask="url(#inkm)">Be you, beautifully.</text><g class="pen"><path d="M0 0 7-17 17-7Z" fill="#e9dfe3"/><path d="M7-17 17-7 30-18 18-30Z" fill="#b9a7ae"/><path d="M18-30 30-18 128-116a8.5 8.5 0 0 0-12-12Z" fill="#fff"/><path d="M24-24 30-18 128-116a8.5 8.5 0 0 0 0-12Z" fill="#ecbccc"/></g></svg></h2>
+ <p>That is what Beyoula means. It’s the salon app for Ghana.</p>
+ <button class="hear" type="button" id="hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Tap to hear it</b></button></div></div></section>
+<div id="day">
+<section class="hero wrap" id="watch">
  <div><h1>Do you know what your salon made <em>today?</em></h1>
- <p>Beyoula is the salon app for Ghana. Bookings, MoMo, card and cash, clients and staff pay, all on your phone.</p>
+ <p>Bookings, MoMo, card and cash, clients and staff pay, all on your phone.</p>
  <div class="btns"><button class="btn" type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.9l12-7.2a1 1 0 0 0 0-1.8l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg><b>Play with sound</b></button><a class="btn line" href="/crm/login?demo">Try the app</a></div><div class="say" id="say"></div></div>
  <div class="stage" id="stage"><div class="phone turn" id="turn"><div class="bezel"><img draggable="false" src="img/home.jpg" width="804" height="1748" alt="Beyoula dashboard with today's sales, the month as a graph, profit and best day"><svg aria-hidden="true"><use href="#ios"/></svg><video id="loop" muted loop playsinline preload="none" src="img/phone-loop.mp4?v=1" aria-hidden="true"></video><video id="talk" playsinline preload="none" src="img/phone-sound.mp4?v=1" aria-label="Beyoula in 39 seconds"></video><i class="glare"></i></div></div><button class="ctl" type="button" id="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg><b></b></button></div>
 </section>
@@ -221,10 +229,6 @@ button.btn,.hear{font-family:inherit;border:0;cursor:pointer}
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/sale.jpg" width="804" height="1748" alt="New sale screen with photos of salon services and prices in cedis"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>New sale<span>Tap, charge, send the receipt</span></figcaption></figure>
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/clients.jpg" width="804" height="1748" alt="Client list with total spent"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Clients<span>What they had, what they spent</span></figcaption></figure>
  </div></section>
-<section class="name" aria-labelledby="name-h"><img loading="lazy" src="img/welcome.jpg" width="1400" height="1750" alt="Woman with short natural hair and glowing makeup looking straight ahead">
- <div class="wrap"><div class="glass"><h2 id="name-h"><svg class="ink" viewBox="0 0 825 215" role="img" aria-label="Be you, beautifully."><defs><mask id="inkm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1100" height="320"><path d="M37 96L47 72L62 62L46 100L37 148L75 58L86 56L46 152L57 152L97 56L108 56L68 152L80 150L119 57L128 61L93 146L106 140L136 68L134 100L119 136L128 140L145 99L156 100L139 140L151 137L160 116L187 104L154 183L165 184L198 104L206 111L176 184L190 176L217 111L234 98L212 149L226 143L245 97L256 97L237 143L250 137L264 104L276 102L260 140L271 140L281 117L298 102L281 143L292 143L309 102L313 118L304 140L308 158L318 133L377 72L347 142L358 144L390 67L387 100L369 144L381 140L397 102L409 101L394 135L403 140L420 99L431 99L414 140L426 139L442 100L454 97L436 140L448 138L465 97L473 104L458 140L469 140L485 102L490 117L480 140L490 143L509 98L522 94L501 143L512 143L540 76L543 95L523 143L536 139L559 84L570 84L546 140L558 139L574 101L600 65L563 153L574 153L612 63L623 63L590 140L601 140L610 119L628 102L611 143L622 143L648 82L665 67L635 139L645 140L676 67L686 70L657 139L667 140L698 67L709 67L661 181L671 184L704 104L712 113L682 184L694 180L723 111L732 116L712 164L733 140L743 116L747 133L744 140" fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/></mask></defs><text x="40" y="140" font-family="'Ms Madi',cursive" font-size="120" font-weight="400" letter-spacing="0" style="letter-spacing:0;font-weight:400" fill="currentColor" stroke="currentColor" stroke-width="1.4" mask="url(#inkm)">Be you, beautifully.</text><g class="pen"><path d="M0 0 7-17 17-7Z" fill="#e9dfe3"/><path d="M7-17 17-7 30-18 18-30Z" fill="#b9a7ae"/><path d="M18-30 30-18 128-116a8.5 8.5 0 0 0-12-12Z" fill="#fff"/><path d="M24-24 30-18 128-116a8.5 8.5 0 0 0 0-12Z" fill="#ecbccc"/></g></svg></h2>
- <p>That is what Beyoula means. Every client should leave your chair looking like themselves, on their best day.</p>
- <button class="hear" type="button" id="hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Hear it: be-YOU-la</button></div></div></section>
 <section class="who wrap"><h2>For every kind of beauty business.</h2><div class="people">
  <figure><img loading="lazy" src="img/knotless-braids.jpg" alt="Smiling woman with long knotless braids"><figcaption>Hair salons</figcaption></figure>
  <figure><img loading="lazy" src="img/fade-and-beard-trim.jpg" alt="Smiling man with a fresh fade in a barber's cape"><figcaption>Barber shops</figcaption></figure>
@@ -242,7 +246,7 @@ button.btn,.hear{font-family:inherit;border:0;cursor:pointer}
 <section class="start"><div class="wrap"><h2>Every chair full.<br>Every cedi counted.</h2>
  <div><ol><li>Try the sample salon</li><li>Send me a WhatsApp</li><li>I set it up with your services, prices and team</li></ol>
  <div class="btns"><a class="btn" data-wa href="#"><svg><use href="#chat"/></svg>WhatsApp me</a><a class="btn line" href="/crm/login?demo">Try the app</a></div></div></div></section>
-</main>
+</div></main>
 <div class="dock" aria-label="Start"><a class="btn" href="/crm/login?demo">Try the app</a><a class="btn wa" data-wa href="#" aria-label="WhatsApp"><svg><use href="#chat"/></svg></a></div>
 <footer><div class="wrap"><span class="logo"><svg viewBox="0 0 38 39"><use href="#mark"/></svg><span>be<b>you</b>la</span></span><span>Accra, Ghana</span></div></footer>
 <script>
@@ -266,7 +270,8 @@ if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.discon
 const at=k=>{path.style.strokeDashoffset=L*(1-k);if(k<=0||k>=1){nib.style.opacity=0;return}let x=0,y=0;for(let i=0;i<14;i++){const p=path.getPointAtLength(L*Math.max(0,Math.min(1,k+(i-7)*.0016)));x+=p.x/14;y+=p.y/14}nib.setAttribute("transform",`translate(${x} ${y}) scale(1.35)`);nib.style.opacity=Math.min(1,k*20,(1-k)*60)};
 const write=(ms,wait=0)=>{cancelAnimationFrame(job);if(calm)return at(1);at(0);const t0=performance.now()+wait;const go=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms));at(k);if(k<1)job=requestAnimationFrame(go)};job=requestAnimationFrame(go)};
 if(!calm){at(0);new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();document.fonts.load('120px "Ms Madi"',"Be you, beautifully.").catch(()=>{}).then(()=>write(2600,250))}},{threshold:.7}).observe(document.querySelector(".name .glass"))}
-let voice;el("hear").onclick=()=>{voice??=new Audio("img/beyoula-name.m4a?v=3");voice.currentTime=0;voice.play().then(()=>write(2300,1450)).catch(()=>write(2300))}}
+const lab=el("hear").querySelector("b"),voice=new Audio("img/beyoula-name.m4a?v=3");voice.preload="auto";voice.onended=()=>lab.textContent="Hear it again";document.querySelector(".name").onclick=()=>{
+if(!voice.paused)return;voice.currentTime=0;voice.play().then(()=>{lab.textContent="be-YOU-la";write(2300,1450)}).catch(()=>write(2300))}}
 // The big phone plays the app silently. With sound, the words of the voice appear beside it.
 let still=false;
 {const loop=el("loop"),talk=el("talk"),say=el("say"),btn=el("play"),ctl=el("ctl"),body=document.body,quiet=calm||!!navigator.connection?.saveData;let near=false,line=-1;
@@ -289,12 +294,12 @@ for(let i=1;i<=12;i++){const l=document.createElement("i");l.className="layer";l
 const rest=innerWidth<860?-9:-14;let a=rest,v=0,x=2,lean=0,px=0,py=0,drag=null,id=0;
 const draw=()=>{ph.style.setProperty("--ry",a+"deg");ph.style.setProperty("--rx",x+"deg");ph.style.setProperty("--g",50+a*1.6+"%");ph.style.setProperty("--go",Math.min(.45,Math.abs(a-rest)/45).toFixed(2))};
 const step=()=>{const goal=drag?drag.to:still?0:rest+lean+px,up=still?0:2+py;v+=(goal-a)*(drag?.09:.03);v*=drag?.62:.84;a+=v;x+=(up-x)*.1;draw();id=drag||Math.abs(goal-a)>.03||Math.abs(v)>.03||Math.abs(up-x)>.03?requestAnimationFrame(step):0};
-const wake=()=>{if(!id)id=requestAnimationFrame(step)};
+const seen=()=>{const b=st.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};const wake=()=>{if(!id)id=requestAnimationFrame(step)};
 st.addEventListener("pointerdown",e=>{if(e.target.closest(".ctl"))return;drag={x:e.clientX,a,to:a};st.setPointerCapture(e.pointerId);wake()});
 st.addEventListener("pointermove",e=>{if(drag){drag.to=30*Math.tanh((drag.a+(e.clientX-drag.x)*.22)/30);wake()}});
 const drop=()=>{drag=null;wake()};addEventListener("still",wake);st.addEventListener("pointerup",drop);st.addEventListener("pointercancel",drop);
-if(!calm){if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{if(scrollY>innerHeight||drag)return;px=(e.clientX/innerWidth-.5)*9;py=(.5-e.clientY/innerHeight)*5;wake()},{passive:true});
-addEventListener("scroll",()=>{if(scrollY<innerHeight*1.4){lean=Math.min(16,scrollY/innerHeight*18);wake()}},{passive:true})}
+if(!calm){if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{if(!seen()||drag)return;px=(e.clientX/innerWidth-.5)*9;py=(.5-e.clientY/innerHeight)*5;wake()},{passive:true});
+addEventListener("scroll",()=>{if(seen()){lean=Math.max(0,Math.min(16,(130-ph.getBoundingClientRect().top)/innerHeight*18));wake()}},{passive:true})}
 draw()}
 // The buttons float up once the first ones have scrolled away.
 new IntersectionObserver(([e])=>document.body.classList.toggle("past",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero .btns"));
