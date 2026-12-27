@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://beyoula.app/#org","name":"Beyoula","url":"https://beyoula.app/","logo":"https://beyoula.app/icon-512.png","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"}},{"@type":"WebSite","name":"Beyoula","url":"https://beyoula.app/","publisher":{"@id":"https://beyoula.app/#org"}},{"@type":"SoftwareApplication","name":"Beyoula","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Web","url":"https://beyoula.app/","description":"Know what your salon made today. Bookings, MoMo and cash, clients, stock and staff pay on your phone. For hair, barber, lash, nail and spa businesses in Ghana.","screenshot":"https://beyoula.app/img/home.jpg","publisher":{"@id":"https://beyoula.app/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a computer?","acceptedAnswer":{"@type":"Answer","text":"No. Beyoula opens on your phone, tablet or laptop."}},{"@type":"Question","name":"Does it work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. It opens in your browser, and you can add it to your home screen like any other app."}},{"@type":"Question","name":"Can I record MoMo, cash and card?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each sale is saved with how the client paid, so you can check it against your MoMo and your cash."}},{"@type":"Question","name":"Can my staff see my profit?","acceptedAnswer":{"@type":"Answer","text":"No. Only you see profit, staff pay and the Money page."}},{"@type":"Question","name":"Can I try it first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the sample salon and tap anything. No sign-up, no card."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#040404;--magenta:#C40474;--muted:#5f5a5c;--line:#e4e0e1;--grey:#f4f2f2}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -135,6 +135,40 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 @media(prefers-reduced-motion:reduce){.dock,.faq summary::after{transition:none}}
 @media(prefers-reduced-transparency:reduce){header .wrap,.dock{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.74))}.name .glass{background:linear-gradient(180deg,rgba(38,8,24,.6),rgba(38,8,24,.74))}}
 @media(prefers-contrast:more){header .wrap,.dock{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.glass{background:#4d0630;-webkit-backdrop-filter:none;backdrop-filter:none}.name .glass{background:#260818}}
+h1 em{color:var(--magenta);font-style:italic;letter-spacing:-.045em;padding-right:.04em}
+/* The page turns blush behind the phone instead of stopping at white. */
+#top{background:radial-gradient(900px 760px at 84% 380px,#F3CFDF 0%,rgba(243,207,223,0) 72%),#fff}
+.swap{border-top:0}.swap,.who,.faq,.start{background:#fff}.start{border-top-color:var(--line)}
+@media(max-width:859px){#top{background:radial-gradient(130% 620px at 50% 800px,#F3CFDF 0%,rgba(243,207,223,0) 74%),#fff}}
+/* A phone you can turn: front, twelve thin layers for the metal edge, and a back. */
+.stage{position:relative;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-34px;width:min(270px,66vw);height:34px;translate:-50% 0;border-radius:50%;background:rgba(74,0,42,.38);filter:blur(20px)}
+.hero>div{position:relative;z-index:1}
+.turn{--d:calc(var(--w)*.058);isolation:auto;box-shadow:none;transform-style:preserve-3d;transform-origin:50% 50% calc(var(--d)*-.5);transform:rotateX(var(--rx,2deg)) rotateY(var(--ry,-18deg));will-change:transform}
+.turn::before,.turn::after{z-index:auto;transform:translateZ(calc(var(--d)*-.5))}
+.turn .bezel{transform:translateZ(.6px)}
+.turn .layer{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#c9c5c2,#86817e 12%,#a5a09d 50%,#6d6966 90%,#b5b0ad)}
+.turn .back{position:absolute;inset:0;border-radius:inherit;transform:translateZ(calc(var(--d)*-1 - .6px)) rotateY(180deg);background:linear-gradient(150deg,#D92B87 0%,#A80362 42%,#5A0236 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);display:grid;place-items:center}
+.back>svg{width:26%;height:auto}
+.cams{position:absolute;top:3.2%;left:5%;right:5%;height:19%;border-radius:calc(var(--w)*.12);background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.06));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 6px 14px -6px rgba(40,0,22,.6)}
+.cams i,.cams b{position:absolute;border-radius:50%}.cams i{width:calc(var(--w)*.17);aspect-ratio:1;background:radial-gradient(circle at 38% 34%,#5c6a92 0 7%,#1a1f33 20%,#07080d 56%,#2b2b30 60%,#0c0c0f 100%);box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+.cams i:nth-child(1){left:6%;top:9%}.cams i:nth-child(2){left:6%;bottom:7%}.cams i:nth-child(3){left:27%;top:28%}.cams b{right:9%;top:16%;width:calc(var(--w)*.07);aspect-ratio:1;background:#ffe9c9}
+.glare{position:absolute;inset:calc(var(--w)*.027);border-radius:calc(var(--w)*.142);pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 49%,rgba(255,255,255,.12) 55%,transparent 64%);background-size:320% 100%;background-position:var(--g,50%) 0;opacity:var(--go,0)}
+/* The header folds into a small pill while you read down, and opens again when you come back up. */
+header .wrap{width:min(1120px,100%);transition:width .6s cubic-bezier(.3,1.3,.45,1),height .45s cubic-bezier(.3,1.3,.45,1),padding .45s}
+header .btn{transition:opacity .25s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.island header .wrap{width:286px;height:52px;padding-left:18px}
+.island header .btn{transform:scale(.93)}
+@media(max-width:859px){.past.island header .wrap{width:148px;height:46px;padding:0 20px}.past.island header .btn{position:absolute;right:8px;opacity:0;transform:scale(.6);pointer-events:none;visibility:hidden}}
+/* The big number always fits its space. */
+.sum{container-type:inline-size;min-width:0}
+.sum output{font-size:min(11rem,calc(100cqw / (var(--n,7)*.59)));height:min(10rem,calc(100cqw / 4.13*.92));display:flex;align-items:flex-end;white-space:nowrap}
+.swap s{width:fit-content;background:linear-gradient(var(--magenta),var(--magenta)) 0 56%/0 2px no-repeat;transition:background-size .7s cubic-bezier(.6,0,.2,1) .15s}
+.swap li.done s{background-size:100% 2px}
+.name{background:radial-gradient(90% 60% at 0% 100%,#A80A6A 0%,rgba(168,10,106,0) 72%),linear-gradient(150deg,#7D034B 0%,#2C031B 70%)}
+.name>img{-webkit-mask-image:linear-gradient(#000 58%,transparent 98%);mask-image:linear-gradient(#000 58%,transparent 98%)}
+@media(min-width:860px){.name>img{width:66%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 22%,#000 44%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 22%,#000 44%)}.name{background:radial-gradient(60% 90% at 0% 100%,#A80A6A 0%,rgba(168,10,106,0) 72%),linear-gradient(100deg,#7D034B 0%,#3A0424 60%)}}
+@media(prefers-reduced-motion:reduce){header .wrap,header .btn,.swap s{transition:none}}
 </style>
 </head>
 <body>
@@ -151,15 +185,15 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 <header><div class="wrap"><a class="logo" href="#top" aria-label="Beyoula"><svg viewBox="0 0 38 39"><use href="#mark"/></svg><span>be<b>you</b>la</span></a><a class="btn small" href="/crm/login?demo">Try it</a></div></header>
 <main id="top">
 <section class="hero wrap">
- <div><h1>Do you know what your salon made today?</h1>
+ <div><h1>Do you know what your salon made <em>today?</em></h1>
  <p>Beyoula is the salon app for Ghana. Bookings, MoMo and cash, clients and staff pay, all on your phone.</p>
  <div class="btns"><a class="btn" href="/crm/login?demo">Try the app</a><a class="btn line" data-wa href="#"><svg><use href="#chat"/></svg>WhatsApp</a></div></div>
- <div class="phone"><div class="bezel"><img src="img/home.jpg" width="804" height="1748" alt="Beyoula dashboard with today's sales, the month as a graph, profit and best day"><svg aria-hidden="true"><use href="#ios"/></svg></div></div>
+ <div class="stage" id="stage"><div class="phone turn" id="turn"><div class="bezel"><img draggable="false" src="img/home.jpg" width="804" height="1748" alt="Beyoula dashboard with today's sales, the month as a graph, profit and best day"><svg aria-hidden="true"><use href="#ios"/></svg><i class="glare"></i></div><div class="back" aria-hidden="true"><div class="cams"><i></i><i></i><i></i><b></b></div><svg viewBox="0 0 38 39"><rect width="38" height="17" rx="8.5" fill="#ECBCCC"/><rect y="11" width="38" height="17" rx="8.5" fill="#DC94AC"/><rect y="22" width="38" height="17" rx="8.5" fill="#fff"/></svg></div></div></div>
 </section>
 <section class="cost" aria-labelledby="cost-h"><div class="wrap"><h2 id="cost-h">When a client books and doesn’t come, you pay.</h2>
  <div class="sum"><output for="missed price" id="lost">₵26,000</output><p>gone in a year</p></div>
  <div class="dials glass">
-  <label for="missed"><span>Missed bookings a week</span><b id="missed-v">2</b></label><input id="missed" type="range" min="1" max="10" value="2">
+  <label for="missed"><span>Missed bookings a week</span><b id="missed-v">2</b></label><input id="missed" type="range" min="1" max="30" value="2">
   <label for="price"><span>Your usual price</span><b id="price-v">₵250</b></label><input id="price" type="range" min="50" max="1000" step="50" value="250">
   <p>With Beyoula you take a deposit when they book, and remind them the day before.</p>
  </div></div></section>
@@ -179,9 +213,9 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/clients.jpg" width="804" height="1748" alt="Client list with total spent"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Clients<span>What they had, what they spent</span></figcaption></figure>
  </div></section>
 <section class="name" aria-labelledby="name-h"><img loading="lazy" src="img/welcome.jpg" width="1400" height="1750" alt="Woman with short natural hair and glowing makeup looking straight ahead">
- <div class="wrap"><div class="glass"><h2 id="name-h">The chair turns. She sees herself.</h2>
- <p>That moment is Beyoula. Say it <span style="white-space:nowrap">be-YOU-la</span>. “Be you” is what every client should feel when she looks in the mirror.</p>
- <p>Be you, beautifully.</p></div></div></section>
+ <div class="wrap"><div class="glass"><h2 id="name-h">Be you, beautifully.</h2>
+ <p>That is what Beyoula means. Every client should leave your chair looking like themselves, on their best day.</p>
+ <p>Say it <span style="white-space:nowrap">be-YOU-la</span>.</p></div></div></section>
 <section class="who wrap"><h2>For every kind of beauty business.</h2><div class="people">
  <figure><img loading="lazy" src="img/knotless-braids.jpg" alt="Smiling woman with long knotless braids"><figcaption>Hair salons</figcaption></figure>
  <figure><img loading="lazy" src="img/fade-and-beard-trim.jpg" alt="Smiling man with a fresh fade in a barber's cape"><figcaption>Barber shops</figcaption></figure>
@@ -207,8 +241,31 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 const WHATSAPP="233549674796";
 const text=encodeURIComponent("Hi, I'd like to see Beyoula for my salon.");
 const el=id=>document.getElementById(id),cedi=n=>"₵"+n.toLocaleString("en-GH");
-function count(){const m=+el("missed").value,p=+el("price").value;el("lost").textContent=cedi(m*p*52);el("missed-v").textContent=m;el("price-v").textContent=cedi(p);for(const i of [el("missed"),el("price")])i.style.setProperty("--at",(i.value-i.min)/(i.max-i.min)*100+"%")}
-el("missed").oninput=el("price").oninput=count;count();
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Missed bookings: the number runs to its new total, and runs once by itself when you reach it.
+let shown=0,want=0,run=0;
+function roll(){const gap=want-shown;shown=Math.abs(gap)<60||calm?want:shown+gap*.16;const t=cedi(Math.round(shown));el("lost").textContent=t;el("lost").style.setProperty("--n",Math.max(7,t.length));run=shown===want?0:requestAnimationFrame(roll)}
+function count(){const m=Math.round(el("missed").value),p=Math.round(el("price").value/50)*50;want=m*p*52;el("missed-v").textContent=m===30?"30+":m;el("price-v").textContent=cedi(p);for(const i of [el("missed"),el("price")])i.style.setProperty("--at",(i.value-i.min)/(i.max-i.min)*100+"%");if(!run)roll()}
+let touched=false;el("missed").oninput=el("price").oninput=()=>{touched=true;count()};count();shown=want;roll();
+if(!calm)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const s=el("missed"),t0=performance.now();s.step="any";const go=t=>{const k=Math.min(1,(t-t0)/3000);if(touched||k===1){if(!touched)s.value=2;s.step=1;return count()}s.value=2+16*Math.sin(Math.PI*Math.pow(k,.8))**2;count();requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.6}).observe(document.querySelector(".dials"));
+// Old habits get crossed out as you pass them.
+{const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("done");o.unobserve(e.target)}}),{rootMargin:"0px 0px -28% 0px"});document.querySelectorAll(".swap li").forEach(li=>o.observe(li))}
+// The header folds going down and opens coming up.
+{let last=scrollY;addEventListener("scroll",()=>{const y=scrollY;if(y<80)document.body.classList.remove("island");else if(Math.abs(y-last)>6)document.body.classList.toggle("island",y>last);last=y},{passive:true})}
+// The phone: turns with your finger or mouse, leans as you scroll, and always comes back to face you.
+{const st=el("stage"),ph=el("turn"),back=ph.querySelector(".back");
+for(let i=1;i<=12;i++){const l=document.createElement("i");l.className="layer";l.style.transform=`translateZ(calc(var(--d)*${-i/12}))`;ph.insertBefore(l,back)}
+const rest=innerWidth<860?-14:-20;let a=calm?rest:rest-200,v=0,x=2,lean=0,px=0,py=0,drag=null,home=0,id=0;
+const draw=()=>{ph.style.setProperty("--ry",a+"deg");ph.style.setProperty("--rx",x+"deg");const n=((a%360)+540)%360-180;ph.style.setProperty("--g",50+n*1.3+"%");ph.style.setProperty("--go",Math.min(.8,Math.abs(n-rest)/34).toFixed(2))};
+const step=()=>{const goal=home+rest+lean+px;if(!drag){v+=(goal-a)*.012;v*=.9;a+=v}x+=(2+py-x)*.1;draw();id=drag||Math.abs(goal-a)>.03||Math.abs(v)>.03||Math.abs(2+py-x)>.03?requestAnimationFrame(step):0};
+const wake=()=>{if(!id)id=requestAnimationFrame(step)};
+st.addEventListener("pointerdown",e=>{drag={x:e.clientX,a,t:e.timeStamp};v=0;st.setPointerCapture(e.pointerId);wake()});
+st.addEventListener("pointermove",e=>{if(!drag)return;const na=drag.a+(e.clientX-drag.x)*.62;v=(na-a)*.5;a=na;wake()});
+const drop=()=>{if(!drag)return;drag=null;v=Math.max(-14,Math.min(14,v));home=Math.round((a+v*9-rest)/360)*360;wake()};
+st.addEventListener("pointerup",drop);st.addEventListener("pointercancel",drop);
+if(!calm){if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{if(scrollY>innerHeight||drag)return;px=(e.clientX/innerWidth-.5)*16;py=(.5-e.clientY/innerHeight)*7;wake()},{passive:true});
+addEventListener("scroll",()=>{if(scrollY<innerHeight*1.4){lean=Math.min(34,scrollY/innerHeight*38);wake()}},{passive:true})}
+draw();const img=ph.querySelector("img");(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(wake,150))}
 // The buttons float up once the first ones have scrolled away.
 new IntersectionObserver(([e])=>document.body.classList.toggle("past",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero .btns"));
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${text}`;a.target="_blank";a.rel="noopener"});
