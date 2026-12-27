@@ -141,15 +141,13 @@ h1 em{color:var(--magenta);font-style:italic;letter-spacing:-.045em;padding-righ
 #day{background:radial-gradient(900px 760px at 84% 380px,#F3CFDF 0%,rgba(243,207,223,0) 72%),#fff}
 .swap{border-top:0}.swap,.who,.faq,.start{background:#fff}.start{border-top-color:var(--line)}
 @media(max-width:859px){#day{background:radial-gradient(130% 620px at 50% 800px,#F3CFDF 0%,rgba(243,207,223,0) 74%),#fff}}
-/* A phone with real depth: the front, and twelve thin layers for the metal edge. It always faces you. */
-.stage{position:relative;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+/* The phone stands straight and still. Tap it to play or pause. */
+.stage{position:relative;perspective:1500px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .stage::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-34px;width:min(270px,66vw);height:34px;translate:-50% 0;border-radius:50%;background:rgba(74,0,42,.38);filter:blur(20px)}
 .hero>div{position:relative;z-index:1}
-.turn{--d:calc(var(--w)*.058);isolation:auto;box-shadow:none;transform-style:preserve-3d;transform-origin:50% 50% calc(var(--d)*-.5);transform:rotateX(var(--rx,2deg)) rotateY(var(--ry,-18deg));will-change:transform}
+.turn{--d:calc(var(--w)*.058);isolation:auto;box-shadow:none;transform-style:preserve-3d;transform-origin:50% 50% calc(var(--d)*-.5);transform:rotateX(0)}
 .turn::before,.turn::after{z-index:auto;transform:translateZ(calc(var(--d)*-.5))}
 .turn .bezel{transform:translateZ(.6px)}
-.turn .layer{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#c9c5c2,#86817e 12%,#a5a09d 50%,#6d6966 90%,#b5b0ad)}
-.glare{position:absolute;inset:calc(var(--w)*.027);border-radius:calc(var(--w)*.142);pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 49%,rgba(255,255,255,.12) 55%,transparent 64%);background-size:320% 100%;background-position:var(--g,50%) 0;opacity:var(--go,0)}
 /* The header folds into a small pill while you read down, and opens again when you come back up. */
 header .wrap{width:min(1120px,100%);transition:width .6s cubic-bezier(.3,1.3,.45,1),height .45s cubic-bezier(.3,1.3,.45,1),padding .45s}
 header .btn{transition:opacity .25s,transform .45s cubic-bezier(.3,1.4,.5,1)}
@@ -170,13 +168,12 @@ button.btn,.hear{font-family:inherit;border:0;cursor:pointer}
 .hear{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:20px;padding:0 20px 0 16px;border-radius:99px;font-size:1.05rem;font-weight:600;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 1px .5px rgba(255,255,255,.5)}.hear svg{width:22px;height:22px}.hear:active{transform:scale(.97)}.hear:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* The big phone is the video. It plays silently, and "Play with sound" adds the voice and the words. */
 .bezel video{position:absolute;inset:calc(var(--w)*.027);width:calc(100% - var(--w)*.054);height:calc(100% - var(--w)*.054);object-fit:cover;border-radius:calc(var(--w)*.142);opacity:0;transition:opacity .3s}.bezel video.on{opacity:1}
-#play{min-width:206px}.playing .dock{opacity:0;visibility:hidden}
+#play{min-width:206px}.playing .dock,.ending .dock{translate:-50% 140px;visibility:hidden}
 .say{font-weight:600;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;opacity:0}.say em{color:var(--magenta);padding-right:.04em}.say span{display:block;animation:say .45s cubic-bezier(.2,.8,.2,1) both}@keyframes say{from{opacity:0;transform:translateY(.35em)}}
 .playing .say{opacity:1}.ctl{display:none}
 /* The opening: a tap anywhere on it says the name. */
 .name{cursor:pointer;-webkit-tap-highlight-color:transparent}.name .glass{width:100%}
 @media(max-width:859px) and (max-height:700px){.name{min-height:97svh}.name .wrap{padding-block:14px}.name .glass{padding:12px 22px 18px}.name p{margin-top:6px;font-size:1.05rem}.hear{margin-top:12px}}
-.playing .glare{opacity:0}
 @media(max-width:859px){.hero .btns{transition:opacity .3s}.playing .hero .btns{opacity:0;pointer-events:none}.stage{transform-origin:50% 0;transition:scale .6s cubic-bezier(.3,1,.4,1)}.playing .stage{scale:var(--fit,1)}.say{height:0;font-size:min(2rem,8vw);text-align:center;display:grid;align-items:end;justify-items:center;transition:height .6s cubic-bezier(.3,1,.4,1)}.playing .say{height:2.3em;margin-top:26px}.playing .hero{gap:26px}
 .playing .ctl{display:inline-flex;position:absolute;z-index:3;left:50%;bottom:-24px;translate:-50% 0;align-items:center;gap:9px;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer;box-shadow:0 0 0 1px rgba(4,4,4,.08),0 12px 26px -8px rgba(70,0,40,.45)}.ctl svg{width:20px;height:20px}}
 @media(max-width:389px){.hero .btn{padding:0 17px;font-size:1rem}#play{min-width:182px;gap:7px}.hero .btns{gap:9px}}
@@ -205,7 +202,7 @@ button.btn,.hear{font-family:inherit;border:0;cursor:pointer}
  <div><h1>Do you know what your salon made <em>today?</em></h1>
  <p>Bookings, MoMo, card and cash, clients and staff pay, all on your phone.</p>
  <div class="btns"><button class="btn" type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.9l12-7.2a1 1 0 0 0 0-1.8l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor"/></svg><b>Play with sound</b></button><a class="btn line" href="/crm/login?demo">Try the app</a></div><div class="say" id="say"></div></div>
- <div class="stage" id="stage"><div class="phone turn" id="turn"><div class="bezel"><img draggable="false" src="img/home.jpg" width="804" height="1748" alt="Beyoula dashboard with today's sales, the month as a graph, profit and best day"><svg aria-hidden="true"><use href="#ios"/></svg><video id="loop" muted loop playsinline preload="none" src="img/phone-loop.mp4?v=1" aria-hidden="true"></video><video id="talk" playsinline preload="none" src="img/phone-sound.mp4?v=1" aria-label="Beyoula in 39 seconds"></video><i class="glare"></i></div></div><button class="ctl" type="button" id="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg><b></b></button></div>
+ <div class="stage" id="stage"><div class="phone turn" id="turn"><div class="bezel"><img draggable="false" src="img/home.jpg" width="804" height="1748" alt="Beyoula dashboard with today's sales, the month as a graph, profit and best day"><svg aria-hidden="true"><use href="#ios"/></svg><video id="loop" muted loop playsinline preload="none" src="img/phone-loop.mp4?v=1" aria-hidden="true"></video><video id="talk" playsinline preload="none" src="img/phone-sound.mp4?v=1" aria-label="Beyoula in 39 seconds"></video></div></div><button class="ctl" type="button" id="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg><b></b></button></div>
 </section>
 <section class="cost" aria-labelledby="cost-h"><div class="wrap"><h2 id="cost-h">When a client books and doesn’t come, you pay.</h2>
  <div class="sum"><output for="missed price" id="lost">₵26,000</output><p>gone in a year</p></div>
@@ -273,7 +270,6 @@ if(!calm){at(0);new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.discon
 const lab=el("hear").querySelector("b"),voice=new Audio("img/beyoula-name.m4a?v=3");voice.preload="auto";voice.onended=()=>lab.textContent="Hear it again";document.querySelector(".name").onclick=()=>{
 if(!voice.paused)return;voice.currentTime=0;voice.play().then(()=>{lab.textContent="be-YOU-la";write(2300,1450)}).catch(()=>write(2300))}}
 // The big phone plays the app silently. With sound, the words of the voice appear beside it.
-let still=false;
 {const loop=el("loop"),talk=el("talk"),say=el("say"),btn=el("play"),ctl=el("ctl"),body=document.body,quiet=calm||!!navigator.connection?.saveData;let near=false,line=-1;
 const PLAY="M7 4.8v14.4a1 1 0 0 0 1.5.9l12-7.2a1 1 0 0 0 0-1.8l-12-7.2A1 1 0 0 0 7 4.8Z",PAUSE="M7.5 4h2A1.5 1.5 0 0 1 11 5.500v13A1.5 1.5 0 0 1 9.500 20h-2A1.5 1.5 0 0 1 6 18.500v-13A1.5 1.5 0 0 1 7.500 4Zm7 0h2A1.5 1.5 0 0 1 18 5.500v13a1.5 1.500 0 0 1-1.500 1.500h-2a1.500 1.500 0 0 1-1.500-1.500v-13A1.500 1.500 0 0 1 14.500 4Z";
 const words=[[0,"Your salon was busy today."],[2.3,"But how much did you <em>really make?</em>"],[5.2,"This is Beyoula."],[7,"Today’s money, <em>right there.</em>"],[10.2,"Who’s coming, <em>and when.</em>"],[13.05,"MoMo, card, <em>or cash.</em>"],[15.85,"Tap. Charge. <em>Receipt.</em>"],[19.62,"Every client <em>remembered.</em>"],[24.37,"What came in, and <em>what is left.</em>"],[29.77,"No notebook."],[30.89,"No guessing."],[31.92,"<em>Just your phone.</em>"],[33.3,"beyoula.app"]];
@@ -281,28 +277,16 @@ const on=()=>body.classList.contains("playing");
 const paint=()=>{const go=on()&&!talk.paused;for(const b of [btn,ctl]){b.querySelector("path").setAttribute("d",go?PAUSE:PLAY);b.querySelector("b").textContent=go?"Pause":on()?"Play":"Play with sound"}};
 const silent=()=>{if(near&&!on()&&!quiet)loop.play().catch(()=>{});else loop.pause()};
 const tick=()=>{if(!on())return;let i=words.length-1;while(i&&talk.currentTime<words[i][0])i--;if(i!==line){line=i;say.innerHTML="<span>"+words[i][1]+"</span>"}if(!talk.paused)requestAnimationFrame(tick)};
-const stop=()=>{body.classList.remove("playing");talk.classList.remove("on");talk.pause();still=false;line=-1;paint();silent();dispatchEvent(new Event("still"))};
-const start=()=>{talk.currentTime=0;line=-1;still=true;el("stage").style.setProperty("--fit",Math.min(1,(innerHeight-206)/el("turn").offsetHeight));body.classList.add("playing");loop.pause();talk.play().then(()=>{if(innerWidth<860)setTimeout(()=>scrollTo({top:say.getBoundingClientRect().top+scrollY-70,behavior:calm?"instant":"smooth"}),620)}).catch(stop);tick();paint();dispatchEvent(new Event("still"))};
+const stop=()=>{body.classList.remove("playing");talk.classList.remove("on");talk.pause();line=-1;paint();silent()};
+const start=()=>{talk.currentTime=0;line=-1;el("stage").style.setProperty("--fit",Math.min(1,(innerHeight-206)/el("turn").offsetHeight));body.classList.add("playing");loop.pause();talk.play().then(()=>{if(innerWidth<860)setTimeout(()=>scrollTo({top:say.getBoundingClientRect().top+scrollY-70,behavior:calm?"instant":"smooth"}),620)}).catch(stop);tick();paint()};
 const press=()=>!on()?start():talk.paused?talk.play().catch(()=>{}):talk.pause();
-btn.onclick=ctl.onclick=press;let down=null;el("turn").addEventListener("pointerdown",e=>down=[e.clientX,e.clientY]);el("stage").addEventListener("pointerup",e=>{if(on()&&down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)press();down=null});
+btn.onclick=ctl.onclick=press;el("turn").onclick=press;
 loop.addEventListener("playing",()=>loop.classList.add("on"));talk.addEventListener("playing",()=>talk.classList.add("on"));
 talk.addEventListener("play",()=>{paint();tick()});talk.addEventListener("pause",paint);talk.addEventListener("ended",()=>setTimeout(()=>{if(talk.ended)stop()},900));
 new IntersectionObserver(([e])=>{near=e.isIntersecting;if(!near)talk.pause();silent()},{threshold:.12}).observe(el("turn"));paint()}
-// The phone leans a little with your finger, mouse or scroll. It never turns away from you.
-{const st=el("stage"),ph=el("turn");
-for(let i=1;i<=12;i++){const l=document.createElement("i");l.className="layer";l.style.transform=`translateZ(calc(var(--d)*${-i/12}))`;ph.append(l)}
-const rest=innerWidth<860?-9:-14;let a=rest,v=0,x=2,lean=0,px=0,py=0,drag=null,id=0;
-const draw=()=>{ph.style.setProperty("--ry",a+"deg");ph.style.setProperty("--rx",x+"deg");ph.style.setProperty("--g",50+a*1.6+"%");ph.style.setProperty("--go",Math.min(.45,Math.abs(a-rest)/45).toFixed(2))};
-const step=()=>{const goal=drag?drag.to:still?0:rest+lean+px,up=still?0:2+py;v+=(goal-a)*(drag?.09:.03);v*=drag?.62:.84;a+=v;x+=(up-x)*.1;draw();id=drag||Math.abs(goal-a)>.03||Math.abs(v)>.03||Math.abs(up-x)>.03?requestAnimationFrame(step):0};
-const seen=()=>{const b=st.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};const wake=()=>{if(!id)id=requestAnimationFrame(step)};
-st.addEventListener("pointerdown",e=>{if(e.target.closest(".ctl"))return;drag={x:e.clientX,a,to:a};st.setPointerCapture(e.pointerId);wake()});
-st.addEventListener("pointermove",e=>{if(drag){drag.to=30*Math.tanh((drag.a+(e.clientX-drag.x)*.22)/30);wake()}});
-const drop=()=>{drag=null;wake()};addEventListener("still",wake);st.addEventListener("pointerup",drop);st.addEventListener("pointercancel",drop);
-if(!calm){if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{if(!seen()||drag)return;px=(e.clientX/innerWidth-.5)*9;py=(.5-e.clientY/innerHeight)*5;wake()},{passive:true});
-addEventListener("scroll",()=>{if(seen()){lean=Math.max(0,Math.min(16,(130-ph.getBoundingClientRect().top)/innerHeight*18));wake()}},{passive:true})}
-draw()}
 // The buttons float up once the first ones have scrolled away.
 new IntersectionObserver(([e])=>document.body.classList.toggle("past",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector(".hero .btns"));
+new IntersectionObserver(([e])=>document.body.classList.toggle("ending",e.isIntersecting||e.boundingClientRect.top<0)).observe(document.querySelector(".start .btns"));
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${text}`;a.target="_blank";a.rel="noopener"});
 </script>
 </body>
