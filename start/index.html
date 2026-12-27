@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Beyoula for your salon</title>
+<meta name="description" content="Tell me about your salon and I’ll set up Beyoula with your services, prices and team.">
+<link rel="canonical" href="https://beyoula.app/start/">
+<meta name="theme-color" content="#2C031B">
+<meta property="og:title" content="Get Beyoula for your salon">
+<meta property="og:image" content="https://beyoula.app/img/share.jpg">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#040404;--magenta:#C40474;--muted:#5f5a5c;--line:#d9d3d6;--grey:#f4f2f2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.4;-webkit-font-smoothing:antialiased;min-height:100dvh;background:radial-gradient(90% 60% at 100% 0,#D92B87,transparent 70%),linear-gradient(135deg,#2C031B,#7D034B 55%,#C40474);background-attachment:fixed;padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+a{color:inherit}
+.top{width:min(480px,100%);display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:20px}
+.logo{font-weight:600;font-size:1.5rem;letter-spacing:-.045em;text-decoration:none;display:flex;align-items:center;gap:.42em}
+.logo img{height:30px;width:30px;border-radius:9px}
+.back{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600}
+main{width:min(480px,100%);background:#fff;border-radius:28px;padding:28px 22px 22px}
+h1{font-size:1.9rem;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-bottom:22px}
+label,legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:7px}
+.f{margin-bottom:17px;border:0}
+input[type=text],input[type=tel]{width:100%;height:52px;border:1.5px solid var(--line);border-radius:15px;padding:0 16px;font:inherit;font-size:1.05rem;color:inherit;background:#fff}
+input:focus{outline:0;border-color:var(--magenta);box-shadow:0 0 0 3px #c4047426}
+input[aria-invalid=true]{border-color:#b3261e}
+.err{color:#b3261e;font-size:.9rem;margin-top:6px}.err:empty{display:none}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--grey);border-radius:16px;padding:4px}
+.pick label{margin:0;position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;font-weight:600}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--magenta);outline-offset:2px}
+.btn{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--magenta);color:#fff;font:inherit;font-weight:600;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:6px}
+.btn:hover{background:#a80363}.btn:active{opacity:.85}.btn:disabled{opacity:.6}
+.btn:focus-visible,.back:focus-visible,.logo:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.note{color:var(--muted);font-size:.88rem;text-align:center;margin-top:14px}
+#done p{color:var(--muted);font-size:1.08rem;margin:-10px 0 20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="/"><img src="/icon.svg" alt="">beyoula</a><a class="back" href="/crm/login?demo">Try the app</a></div>
+<main>
+<form id="form" novalidate>
+ <h1>Tell me about your salon</h1>
+ <div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="name-e"><p class="err" id="name-e"></p></div>
+ <div class="f"><label for="salon">Salon name</label><input id="salon" name="salon" type="text" autocomplete="organization" maxlength="100" aria-describedby="salon-e"><p class="err" id="salon-e"></p></div>
+ <div class="f"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="024 000 0000" aria-describedby="phone-e"><p class="err" id="phone-e"></p></div>
+ <fieldset class="f"><legend>How many people work there?</legend><div class="pick">
+  <label><input type="radio" name="team" value="1"><span>Just me</span></label><label><input type="radio" name="team" value="2-4"><span>2–4</span></label><label><input type="radio" name="team" value="5-10"><span>5–10</span></label><label><input type="radio" name="team" value="11+"><span>11+</span></label></div><p class="err" id="team-e"></p></fieldset>
+ <button class="btn" id="send">Send</button>
+ <p class="note">I’ll only use this to contact you about Beyoula.</p>
+</form>
+<section id="done" hidden><h1 tabindex="-1">Thank you.</h1><p id="said"></p><a class="btn" id="wa" href="#">Chat on WhatsApp</a></section>
+</main>
+<script src="/count.js"></script>
+<script>
+const $=id=>document.getElementById(id),form=$("form");
+// 024 000 0000 becomes +233240000000. Numbers from other countries need their + code.
+const full=v=>{const d=v.replace(/[^\d+]/g,"").replace(/^00/,"+");const n=/^0\d{9}$/.test(d)?"+233"+d.slice(1):/^233\d{9}$/.test(d)?"+"+d:d.replace(/^\+2330(\d{9})$/,"+233$1");return n.startsWith("+233")?(/^\+233\d{9}$/.test(n)?n:""):/^\+[1-9]\d{7,14}$/.test(n)?n:""};
+const wrong=(id,t)=>{$(id+"-e").textContent=t;$(id).setAttribute("aria-invalid",t?"true":"false");return !t};
+for(const id of ["name","salon","phone"])$(id).oninput=()=>wrong(id,"");
+for(const t of form.team)t.onchange=()=>$("team-e").textContent="";
+form.onsubmit=async e=>{e.preventDefault();
+ const name=$("name").value.trim(),salon=$("salon").value.trim(),phone=full($("phone").value),team=form.team.value;
+ const ok=[wrong("name",name.length>1?"":"Please enter your name."),wrong("salon",salon.length>1?"":"Please enter your salon’s name."),wrong("phone",phone?"":"Please check this number. It should look like 024 000 0000."),!!team];$("team-e").textContent=team?"":"Please choose one.";
+ if(ok.includes(false)){(form.querySelector("[aria-invalid=true]")||form.team[0]).focus();return}
+ const b=$("send");b.disabled=true;b.textContent="Sending…";
+ let saved=false;
+ try{const r=await Promise.race([beyoula.add("salon_requests",{name,salon,phone,team,source:beyoula.source}),new Promise((_,no)=>setTimeout(no,8000))]);saved=r.ok}catch{}
+ if(saved)beyoula.step("sent");
+ // The message carries the details too, so nothing is lost if saving failed.
+ const people=team==="1"?"I work alone.":`${team} people work there.`;
+ const link=`https://wa.me/233549674796?text=${encodeURIComponent(`Hello, I’m ${name} from ${salon}. I want Beyoula for my salon. ${people}`)}`;
+ $("wa").href=link;$("said").textContent=saved?"I have your details. Say hello on WhatsApp and I’ll reply there.":"Your details didn’t go through here. Send them on WhatsApp instead.";
+ form.hidden=true;$("done").hidden=false;$("done").querySelector("h1").textContent=saved?"Thank you, "+name.split(" ")[0]+".":"One more tap";$("done").querySelector("h1").focus();
+ if(saved&&!sessionStorage.getItem("by_test")){beyoula.step("whatsapp");location.href=link}
+};
+</script>
+</body>
+</html>

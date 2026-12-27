@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://dugstoziyhpfzkbapnkf.supabase.co">
+<title>Beyoula owner</title>
+<meta name="theme-color" content="#F6F5F5">
+<link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#040404;--magenta:#C40474;--muted:#5f5a5c;--line:#e8e4e6;--bg:#F6F5F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;-webkit-font-smoothing:antialiased;padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.w{width:min(720px,100%);margin:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:16px}
+h1{font-size:2rem;font-weight:600;letter-spacing:-.04em}h2{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin:28px 4px 12px}
+.quiet{min-height:44px;padding:0 6px;font-weight:600;color:var(--muted)}
+.card{background:#fff;border-radius:24px;padding:18px}
+.big{color:#fff;background:radial-gradient(90% 120% at 100% 0,#D92B87,transparent 70%),linear-gradient(135deg,#2C031B,#7D034B 55%,#C40474);padding:20px}
+.seg{display:flex;gap:3px;background:#ffffff26;border-radius:999px;padding:3px;width:max-content;margin-bottom:20px}
+.seg button{min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:.95rem}.seg [aria-pressed=true]{background:#fff;color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nums b{display:block;font-size:2.2rem;font-weight:600;letter-spacing:-.04em;line-height:1}.nums span{font-size:.92rem;display:block;margin-top:6px}
+.src{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:10px;min-height:36px}.src i{display:block;height:8px;border-radius:4px;background:var(--magenta);min-width:4px}.src b{text-align:right;font-weight:600}
+.sal{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}.sal:first-child{border:0;padding-top:0}.sal:last-child{padding-bottom:0}
+.sal strong{font-weight:600;font-size:1.1rem;overflow-wrap:anywhere}.sal p{color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+.sal>:nth-child(even){text-align:right}.sal time{color:var(--muted);font-size:.9rem}.act{grid-column:1/-1;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;background:var(--bg);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}.pill.go{background:var(--magenta);color:#fff}.pill.del{color:#b3261e;background:none;margin-left:auto;padding:0 8px}@media(max-width:400px){.act .pill{padding:0 14px}.act .del{padding:0 4px}}
+.empty{color:var(--muted);text-align:center;padding:14px 0}
+#login{max-width:400px;margin:12vh auto 0}#login h1{margin-bottom:20px}#login label{display:block;font-weight:600;margin:0 0 7px}#login input{width:100%;height:52px;border:1.5px solid #d9d3d6;border-radius:15px;padding:0 16px;font-size:1.05rem;margin-bottom:16px;background:#fff}
+#login .pill{width:100%;justify-content:center;min-height:54px;font-size:1.05rem}
+.msg{color:#b3261e;margin:12px 0 0;text-align:center}.msg:empty{display:none}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="login" class="card" hidden><h1>Owner</h1><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required><button class="pill go">Log in</button><p class="msg" id="lmsg" role="alert"></p></form>
+<div class="w" id="page" hidden>
+ <div class="top"><h1>Beyoula</h1><button class="quiet" id="out">Log out</button></div>
+ <section class="card big"><div class="seg" role="group" aria-label="Period"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button></div>
+  <div class="nums"><div><b id="n-visitors">–</b><span>Visits</span></div><div><b id="n-app">–</b><span>Tried the app</span></div><div><b id="n-asked">–</b><span>Asked for it</span></div></div></section>
+ <p class="msg" id="pmsg" role="alert"></p>
+ <h2>Salons that want it</h2><section class="card" id="salons"></section>
+ <h2>Where visits came from</h2><section class="card" id="sources"></section>
+</div>
+<script>
+const U="https://dugstoziyhpfzkbapnkf.supabase.co",K="sb_publishable_UU6nQn8Dn_DBhuskhZ5AWg_mXQVAN3v",$=id=>document.getElementById(id);
+let s=null,days=7;try{s=JSON.parse(localStorage.getItem("by_session"))}catch{}
+const keep=v=>{s=v;v?localStorage.setItem("by_session",JSON.stringify({access_token:v.access_token,refresh_token:v.refresh_token,expires_at:v.expires_at})):localStorage.removeItem("by_session")};
+const auth=(type,body)=>fetch(`${U}/auth/v1/token?grant_type=${type}`,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(body)});
+const show=ok=>{$("login").hidden=ok;$("page").hidden=!ok};
+let renewing=null;
+const renew=()=>renewing||=auth("refresh_token",{refresh_token:s.refresh_token}).then(async r=>{if(r.ok)keep(await r.json());else if(r.status<500){keep(null);show(false);throw Error("out")}else throw Error("net")}).finally(()=>renewing=null);
+async function call(path,o={}){if(s.expires_at*1000<Date.now()+60000)await renew();const r=await fetch(`${U}/rest/v1/${path}`,{...o,headers:{apikey:K,Authorization:`Bearer ${s.access_token}`,"Content-Type":"application/json",...o.headers}});if(!r.ok)throw Error(r.status);return r.status===204?null:r.json()}
+const tag=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TEAM={"1":"Works alone"},SRC={facebook:"Facebook",instagram:"Instagram",whatsapp:"WhatsApp",google:"Google",direct:"Direct",other:"Other"};
+const when=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
+async function load(){if(!s)return;
+ try{const [t,l]=await Promise.all([call("rpc/visit_totals",{method:"POST",body:JSON.stringify({days})}),call("salon_requests?select=*&order=created_at.desc&limit=200")]);$("pmsg").textContent="";
+ for(const k of ["visitors","app","asked"])$("n-"+k).textContent=t[k].toLocaleString("en-GB");
+ const so=Object.entries(t.sources).sort((a,b)=>b[1]-a[1]),max=so[0]?.[1]||1;
+ $("sources").replaceChildren(...(so.length?so.map(([k,n])=>{const r=tag("div","src"),bar=tag("div"),i=tag("i");i.style.width=n/max*100+"%";bar.append(i);r.append(tag("span","",SRC[k]),bar,tag("b","",n));return r}):[tag("p","empty","No visits yet")]));
+ $("salons").replaceChildren(...(l.length?l.map(row):[tag("p","empty","No salons yet")]));
+ }catch(e){if(s)$("pmsg").textContent="Couldn’t load. Check your internet and try again."}}
+function row(x){const r=tag("div","sal"),a=tag("div","act"),wa=tag("a","pill go","WhatsApp"),done=tag("button","pill",x.contacted?"Done ✓":"Mark done"),del=tag("button","pill del","Delete");
+ wa.href=`https://wa.me/${x.phone.slice(1)}?text=${encodeURIComponent(`Hello ${x.name.split(" ")[0]}, thank you for asking about Beyoula for ${x.salon}.`)}`;wa.target="_blank";wa.rel="noopener";
+ done.setAttribute("aria-pressed",x.contacted);
+ done.onclick=()=>change(()=>call(`salon_requests?id=eq.${x.id}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({contacted:!x.contacted})}));
+ del.onclick=()=>{if(confirm(`Delete ${x.salon}? This can’t be undone.`))change(()=>call(`salon_requests?id=eq.${x.id}`,{method:"DELETE"}))};
+ a.append(wa,done,del);r.append(tag("strong","",x.salon),tag("time","",when(x.created_at)),tag("p","",`${x.name}, ${x.phone}`),tag("p","",SRC[x.source]),tag("p","",TEAM[x.team]||`${x.team.replace("-","–")} people`),a);return r}
+async function change(f){try{await f();await load()}catch{$("pmsg").textContent="That didn’t save. Try again."}}
+const pick=()=>document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===days));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{days=+b.dataset.d;pick();load()});pick();
+$("login").onsubmit=async e=>{e.preventDefault();$("lmsg").textContent="";try{const r=await auth("password",{email:$("email").value.trim(),password:$("pass").value});if(!r.ok){$("lmsg").textContent=r.status===400?"That email or password isn’t right.":"Couldn’t log in. Try again soon.";return}keep(await r.json());$("pass").value="";localStorage.setItem("by_owner","1");show(true);load()}catch{$("lmsg").textContent="No internet. Try again."}};
+$("out").onclick=()=>{fetch(`${U}/auth/v1/logout?scope=local`,{method:"POST",headers:{apikey:K,Authorization:`Bearer ${s?.access_token}`}}).catch(()=>{});keep(null);show(false)};
+show(!!s);load();setInterval(()=>{if(!document.hidden)load()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>
