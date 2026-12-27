@@ -1,0 +1,17 @@
+{
+  "name": "Beyoula",
+  "short_name": "Beyoula",
+  "description": "Bookings, sales and clients for salons and studios",
+  "start_url": "/crm",
+  "display": "standalone",
+  "background_color": "#F4ECEC",
+  "theme_color": "#040404",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

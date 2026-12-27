@@ -1,0 +1,1 @@
+const o="https://example.com";function r({shortCode:e,receiptId:n,publicToken:t}){return e?`${o}/r/${encodeURIComponent(e)}`:n&&t?`${o}/receipt/${encodeURIComponent(n)}?token=${encodeURIComponent(t)}`:null}export{r as b};
