@@ -77,7 +77,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center}foote
  .swap ul,.start ol{margin-top:0}
  .swap li{display:grid;grid-template-columns:1fr 1.15fr;align-items:baseline;gap:24px}.swap strong{margin:0}
  .swap li:first-child,.start li:first-child{border-top:0;padding-top:6px}
- .strip{justify-content:space-between}
+ .strip{justify-content:space-between;gap:20px}.strip .phone{--w:min(262px,20.5vw)}
  .people{grid-template-columns:repeat(5,1fr);gap:14px}.people figure,.people .wide{grid-column:auto}.people .wide img{aspect-ratio:4/5;object-position:50% 50%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -112,6 +112,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center}foote
  </ul></div></section>
 <section class="tour"><div class="wrap"><h2>Your day, on one phone.</h2></div>
  <div class="strip" tabindex="0" aria-label="App screens">
+  <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/money.jpg" width="804" height="1748" alt="Money screen with revenue for the month and a daily chart"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Money<span>What came in, what is left</span></figcaption></figure>
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/calendar.jpg" width="804" height="1748" alt="Calendar showing a day of salon bookings"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Calendar<span>Who’s next, and with whom</span></figcaption></figure>
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/till.jpg" width="804" height="1748" alt="Till with photos of salon services and prices"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Till<span>Tap, charge, send the receipt</span></figcaption></figure>
   <figure><div class="phone"><div class="bezel"><img loading="lazy" src="img/clients.jpg" width="804" height="1748" alt="Client list with total spent"><svg aria-hidden="true"><use href="#ios"/></svg></div></div><figcaption>Clients<span>What they had, what they spent</span></figcaption></figure>
