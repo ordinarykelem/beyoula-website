@@ -20,7 +20,7 @@ body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;color:var(
 a{color:inherit}
 .top{width:min(480px,100%);display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:20px}
 .logo{font-weight:600;font-size:1.5rem;letter-spacing:-.045em;text-decoration:none;display:flex;align-items:center;gap:.42em}
-.logo img{height:30px;width:30px;border-radius:9px}
+.logo svg{height:.92em;width:auto}.logo b{font-weight:inherit;color:#ECBCCC}
 .back{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600}
 main{width:min(480px,100%);background:#fff;border-radius:28px;padding:28px 22px 22px}
 h1{font-size:1.9rem;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-bottom:22px}
@@ -44,7 +44,7 @@ input[aria-invalid=true]{border-color:#b3261e}
 </style>
 </head>
 <body>
-<div class="top"><a class="logo" href="/"><img src="/icon.svg" alt="">beyoula</a><a class="back" href="/crm/login?demo">Try the app</a></div>
+<div class="top"><a class="logo" href="/" aria-label="Beyoula"><svg viewBox="0 0 38 39" aria-hidden="true"><rect width="38" height="17" rx="8.5" fill="#ECBCCC"/><rect y="11" width="38" height="17" rx="8.5" fill="#DC94AC"/><rect y="22" width="38" height="17" rx="8.5" fill="#C40474"/></svg><span>be<b>you</b>la</span></a><a class="back" href="/crm/login?demo">Try the app</a></div>
 <main>
 <form id="form" novalidate>
  <h1>Tell me about your salon</h1>
