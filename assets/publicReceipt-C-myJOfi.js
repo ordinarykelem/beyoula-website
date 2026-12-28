@@ -1,0 +1,1 @@
+const t=typeof window<"u"?window.location.origin:"https://beyoula.app";function i({shortCode:n,receiptId:e,publicToken:o}){return n?`${t}/r/${encodeURIComponent(n)}`:e&&o?`${t}/receipt/${encodeURIComponent(e)}?token=${encodeURIComponent(o)}`:null}export{i as b};
