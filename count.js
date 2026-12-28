@@ -5,6 +5,8 @@
   const NAMES = ["facebook", "instagram", "whatsapp", "google"];
   const get = (s, k) => { try { return s.getItem(k); } catch { return null; } };
   const set = (s, k, v) => { try { s.setItem(k, v); } catch { /* private mode */ } };
+  // Search engines and link previews read pages too. They are not people.
+  const robot = navigator.webdriver || /bot\b|bot\/|crawl|spider|google-|googleother|inspectiontool|lighthouse|headless|facebookexternalhit|preview|slurp/i.test(navigator.userAgent.replace(/cubot/gi, ""));
   const q = new URLSearchParams(location.search);
   if (q.has("counttest")) set(sessionStorage, "by_test", "1");
   let source = get(sessionStorage, "by_source");
@@ -25,7 +27,7 @@
   }
   const add = (table, row) => fetch(`${URL_}/rest/v1/${table}`, { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
   // The owner's own phone and robots are left out.
-  const counts = (location.hostname === "beyoula.app" || get(sessionStorage, "by_test")) && !get(localStorage, "by_owner") && (!navigator.webdriver || get(sessionStorage, "by_test"));
+  const counts = (location.hostname === "beyoula.app" || get(sessionStorage, "by_test")) && !get(localStorage, "by_owner") && (!robot || get(sessionStorage, "by_test"));
   const step = (name) => {
     if (!counts || get(sessionStorage, `by_${name}`)) return;
     set(sessionStorage, `by_${name}`, "1");
