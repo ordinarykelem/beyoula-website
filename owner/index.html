@@ -7,77 +7,150 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://dugstoziyhpfzkbapnkf.supabase.co">
 <title>Beyoula owner</title>
-<meta name="theme-color" content="#F6F5F5">
+<meta name="theme-color" content="#F6F5F5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0E0B0D" media="(prefers-color-scheme:dark)">
 <link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#040404;--magenta:#C40474;--muted:#5f5a5c;--line:#e8e4e6;--bg:#F6F5F5}
+:root{color-scheme:light dark;--ink:#040404;--card:#fff;--bg:#F6F5F5;--soft:#F1EEF0;--muted:#5f5a5c;--line:#e8e4e6;--field:#d9d3d6;--mag:#C40474;--btn:#C40474;--red:#b3261e;--tint:#fbe7f2}
+@media(prefers-color-scheme:dark){:root{--ink:#f7f3f5;--card:#1b1619;--bg:#0E0B0D;--soft:#2a2327;--muted:#b3a9ae;--line:#30282d;--field:#4a4046;--mag:#F25BAF;--red:#ff8a80;--tint:#3d1029}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;-webkit-font-smoothing:antialiased;padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
-.w{width:min(720px,100%);margin:auto}
-button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:16px}
-h1{font-size:2rem;font-weight:600;letter-spacing:-.04em}h2{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin:28px 4px 12px}
-.quiet{min-height:44px;padding:0 6px;font-weight:600;color:var(--muted)}
-.card{background:#fff;border-radius:24px;padding:18px}
-.big{color:#fff;background:radial-gradient(90% 120% at 100% 0,#D92B87,transparent 70%),linear-gradient(135deg,#2C031B,#7D034B 55%,#C40474);padding:20px}
-.seg{display:flex;gap:3px;background:#ffffff26;border-radius:999px;padding:3px;width:max-content;margin-bottom:20px}
-.seg button{min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:.95rem}.seg [aria-pressed=true]{background:#fff;color:var(--ink)}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nums b{display:block;font-size:2.2rem;font-weight:600;letter-spacing:-.04em;line-height:1}.nums span{font-size:.92rem;display:block;margin-top:6px}
-.src{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:10px;min-height:36px}.src i{display:block;height:8px;border-radius:4px;background:var(--magenta);min-width:4px}.src b{text-align:right;font-weight:600}
-.sal{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}.sal:first-child{border:0;padding-top:0}.sal:last-child{padding-bottom:0}
-.sal strong{font-weight:600;font-size:1.1rem;overflow-wrap:anywhere}.sal p{color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
-.sal>:nth-child(even){text-align:right}.sal time{color:var(--muted);font-size:.9rem}.act{grid-column:1/-1;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pill{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;background:var(--bg);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}.pill.go{background:var(--magenta);color:#fff}.pill.del{color:#b3261e;background:none;margin-left:auto;padding:0 8px}@media(max-width:400px){.act .pill{padding:0 14px}.act .del{padding:0 4px}}
-.empty{color:var(--muted);text-align:center;padding:14px 0}
-#login{max-width:400px;margin:12vh auto 0}#login h1{margin-bottom:20px}#login label{display:block;font-weight:600;margin:0 0 7px}#login input{width:100%;height:52px;border:1.5px solid #d9d3d6;border-radius:15px;padding:0 16px;font-size:1.05rem;margin-bottom:16px;background:#fff}
-#login .pill{width:100%;justify-content:center;min-height:54px;font-size:1.05rem}
-.msg{color:#b3261e;margin:12px 0 0;text-align:center}.msg:empty{display:none}[hidden]{display:none!important}
+body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;-webkit-font-smoothing:antialiased;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{width:min(1080px,100%);margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:1.3rem;letter-spacing:-.045em}.brand img{width:30px;height:30px;border-radius:9px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:14px}
+.quiet{min-height:44px;padding:0 4px;font-weight:600;color:var(--muted)}
+h1{font-size:2rem;font-weight:600;letter-spacing:-.04em;margin-bottom:14px}h2{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
+.card{background:var(--card);border-radius:24px;padding:18px}
+.grid{display:grid;gap:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;min-height:40px}
+.money{color:#fff;background:radial-gradient(90% 120% at 100% 0,#D92B87,transparent 70%),linear-gradient(135deg,#2C031B,#7D034B 55%,#C40474);padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.money>div>span{display:block;font-size:.98rem}.money>div>b{display:block;font-size:3rem;font-weight:600;letter-spacing:-.05em;line-height:1.1}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stages button{text-align:left;background:#ffffff24;border-radius:16px;padding:10px 11px;min-height:64px;color:#fff}.stages b{display:block;font-size:1.4rem;font-weight:600;line-height:1.1}.stages span{font-size:.86rem}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}.seg button{min-height:38px;padding:0 13px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted)}.seg [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nums b{display:block;font-size:1.9rem;font-weight:600;letter-spacing:-.04em;line-height:1.1}.nums span,.dates{font-size:.88rem;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:18px;border-bottom:1px solid var(--line)}.bars i{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}.bars i::before{content:"";width:100%;max-width:26px;height:var(--h);background:var(--mag);border-radius:4px 4px 0 0}
+.bars i:hover::after,.bars i:focus::after{content:attr(data-t);position:absolute;bottom:calc(var(--h) + 6px);background:var(--ink);color:var(--card);font-style:normal;font-size:.82rem;font-weight:600;padding:5px 9px;border-radius:9px;white-space:nowrap;z-index:2}.bars i:first-child:hover::after,.bars i:first-child:focus::after{left:0}.bars i:last-child:hover::after,.bars i:last-child:focus::after{right:0}
+.dates{display:flex;justify-content:space-between;margin-top:7px}
+.src{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;gap:10px;min-height:36px}.src i{display:block;height:8px;border-radius:4px;background:var(--mag);min-width:4px}.src b{text-align:right;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}.empty strong{display:block;color:var(--ink);font-weight:600;font-size:1.1rem;margin-bottom:4px}
+.tools{display:grid;gap:12px;margin-bottom:14px}.search{position:relative}.search svg{position:absolute;left:15px;top:13px;color:var(--muted);width:22px}.search input{width:100%;height:48px;border:0;border-radius:16px;background:var(--card);padding:0 16px 0 46px;font-size:1rem}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px}.chips::-webkit-scrollbar{display:none}.chips button{min-height:44px;padding:0 15px;border-radius:999px;background:var(--card);font-weight:600;font-size:.94rem;white-space:nowrap}.chips [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);align-items:center}.row:first-child{border:0}
+.av{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--mag);display:grid;place-items:center;font-weight:600;font-size:1.1rem}
+.row strong,.row .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row strong{font-weight:600;font-size:1.05rem}.row .who,.row .on{color:var(--muted);font-size:.92rem}.row .on{text-align:right}.row .ph,.row .tm,.row .fr,.row .pr{display:none}
+.st{font-size:.85rem;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--soft);justify-self:end}.st.new{background:var(--btn);color:#fff}.st.paying{background:var(--ink);color:var(--card)}.st.trying,.st.talking{background:var(--tint);color:var(--mag)}
+.cols{display:none}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--line);box-shadow:0 8px 26px #0000001f}
+.bar button{min-width:86px;height:52px;border-radius:999px;font-size:.78rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted)}.bar [aria-current=page]{background:var(--soft);color:var(--mag)}.bar .add{min-width:56px;width:56px;height:52px;background:var(--btn);color:#fff}
+dialog{border:0;margin:auto auto 0;width:min(520px,100%);max-width:100%;max-height:92dvh;border-radius:28px 28px 0 0;background:var(--card);color:var(--ink);padding:0;overflow:auto}dialog::backdrop{background:#0008}
+.sheet{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}.sheet .hd h2{font-size:1.45rem;overflow-wrap:anywhere}.x{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.pill{min-height:50px;padding:0 18px;border-radius:999px;font-weight:600;background:var(--soft);text-decoration:none;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}.pill.go{background:var(--btn);color:#fff}.pill:disabled{opacity:.6}
+.f{margin-bottom:14px}.f label,.f legend{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}fieldset{border:0}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border:1.5px solid var(--field);border-radius:15px;padding:0 14px;background:var(--card);font-size:1.02rem}.f textarea{padding:12px 14px;min-height:92px;resize:vertical;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{display:flex;flex-wrap:wrap;gap:7px}.pick label{position:relative;margin:0}.pick input{position:absolute;inset:0;opacity:0;min-height:0;cursor:pointer}.pick span{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:var(--soft)}.pick input:checked+span{background:var(--ink);color:var(--card)}.pick input:focus-visible+span{outline:3px solid var(--mag);outline-offset:2px}
+.del{width:100%;min-height:48px;color:var(--red);font-weight:600;margin-top:8px}.msg{color:var(--red);margin:10px 0;text-align:center}.msg:empty{display:none}.sent{color:var(--muted);font-size:.9rem;margin:-6px 0 14px}
+#login{width:min(400px,calc(100% - 32px));margin:12vh auto 0}#login h1{margin:18px 0}#login .pill{width:100%}
+@media(min-width:860px){
+ main{padding-bottom:48px}.bar{position:static;transform:none;box-shadow:none;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}.bar button{flex-direction:row;min-width:0;height:44px;padding:0 16px;gap:8px;font-size:.98rem}.bar .add{width:auto;order:3;padding:0 18px}.bar .add::after{content:"Add salon"}
+ .home{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:320px 1fr;align-items:center}.chips{margin:0;padding:3px}
+ #list .row,.cols{grid-template-columns:44px minmax(0,1.5fr) minmax(0,1.1fr) 130px 82px 88px 92px 84px 66px;gap:12px}.cols{display:grid;color:var(--muted);font-size:.86rem;padding-bottom:8px;border-bottom:1px solid var(--line)}.cols span:first-child{grid-column:1/3}.cols span:last-child{text-align:right}
+ .row{border-radius:14px}.row:hover strong{color:var(--mag)}#list .av{grid-row:auto}#list .row .ph,#list .row .tm,#list .row .fr,#list .row .pr{display:block;font-size:.95rem}#list .st{justify-self:start}#list .row .who{order:1}#list .row .ph{order:2}#list .row .tm{order:3}#list .row .fr{order:4}#list .row .st{order:5}#list .row .pr{order:6}#list .row .on{order:7}
+ dialog{margin:auto;border-radius:28px}
+}
 </style>
 </head>
 <body>
-<form id="login" class="card" hidden><h1>Owner</h1><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required><button class="pill go">Log in</button><p class="msg" id="lmsg" role="alert"></p></form>
-<div class="w" id="page" hidden>
- <div class="top"><h1>Beyoula</h1><button class="quiet" id="out">Log out</button></div>
- <section class="card big"><div class="seg" role="group" aria-label="Period"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button></div>
-  <div class="nums"><div><b id="n-visitors">–</b><span>Visits</span></div><div><b id="n-app">–</b><span>Tried the app</span></div><div><b id="n-asked">–</b><span>Asked for it</span></div></div></section>
+<form id="login" class="card" hidden><div class="brand"><img src="/icon.svg" alt="">beyoula</div><h1>Log in</h1><div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="f"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required></div><button class="pill go">Log in</button><p class="msg" id="lmsg" role="alert"></p></form>
+<main id="page" hidden>
+ <div class="top"><div class="brand"><img src="/icon.svg" alt="">beyoula</div>
+  <nav class="bar" aria-label="Pages"><button data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Home</button><button class="add" id="add" aria-label="Add salon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-v="salons"><svg viewBox="0 0 24 24"><path d="M4 10v9a1 1 0 001 1h14a1 1 0 001-1v-9M3 8l2-4h14l2 4a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0zM10 20v-5h4v5"/></svg>Salons</button></nav>
+  <button class="quiet" id="out">Log out</button></div>
  <p class="msg" id="pmsg" role="alert"></p>
- <h2>Salons that want it</h2><section class="card" id="salons"></section>
- <h2>Where visits came from</h2><section class="card" id="sources"></section>
-</div>
+ <section id="v-home"><h1>Home</h1><div class="grid home">
+  <div class="card money"><div><span>Monthly income</span><b id="income">–</b></div><div class="stages" id="stages"></div></div>
+  <div class="card"><div class="hd"><h2>Visits</h2><div class="seg" role="group" aria-label="Period"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button></div></div>
+   <div class="nums"><div><b id="n-visitors">–</b><span>Visits</span></div><div><b id="n-app">–</b><span>Tried the app</span></div><div><b id="n-asked">–</b><span>Asked for it</span></div></div><div id="chart"><div class="bars" id="bars"></div><div class="dates" id="dates"></div></div></div>
+  <div class="card"><div class="hd"><h2>Waiting for your reply</h2></div><div id="waiting"></div></div>
+  <div class="card"><div class="hd"><h2>Where visits came from</h2></div><div id="sources"></div></div>
+ </div></section>
+ <section id="v-salons" hidden><h1>Salons</h1><div class="tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search salons"></div><div class="chips" id="chips" role="group" aria-label="Stage"></div></div>
+  <div class="card"><div class="cols" id="cols"><span>Salon</span><span>Owner</span><span>Phone</span><span>Team</span><span>Found you</span><span>Stage</span><span>Monthly</span><span>Added</span></div><div id="list"></div></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form class="sheet" id="sf" novalidate>
+ <div class="hd"><h2 id="dt"></h2><button type="button" class="x" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p class="sent" id="sent"></p><div class="act" id="act"><a class="pill go" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="pill" id="call">Call</a></div>
+ <fieldset class="f"><legend>Stage</legend><div class="pick" id="pick"></div></fieldset>
+ <div class="f"><label for="s-monthly">Monthly price (GHS)</label><input id="s-monthly" inputmode="numeric" maxlength="6" placeholder="0"></div>
+ <div class="f"><label for="s-note">Notes</label><textarea id="s-note" maxlength="2000"></textarea></div>
+ <div class="f"><label for="s-salon">Salon name</label><input id="s-salon" maxlength="100"></div>
+ <div class="f"><label for="s-name">Owner’s name</label><input id="s-name" maxlength="80"></div>
+ <div class="f"><label for="s-phone">WhatsApp number</label><input id="s-phone" type="tel" maxlength="20" placeholder="024 000 0000"></div>
+ <div class="two"><div class="f"><label for="s-team">Team</label><select id="s-team"><option value="1">Works alone</option><option value="2-4">2–4 people</option><option value="5-10">5–10 people</option><option value="11+">11+ people</option></select></div><div class="f"><label for="s-source">Found you on</label><select id="s-source"></select></div></div>
+ <p class="msg" id="smsg" role="alert"></p><button class="pill go" id="save" style="width:100%">Save</button><button type="button" class="del" id="del">Delete salon</button>
+</form></dialog>
 <script>
-const U="https://dugstoziyhpfzkbapnkf.supabase.co",K="sb_publishable_UU6nQn8Dn_DBhuskhZ5AWg_mXQVAN3v",$=id=>document.getElementById(id);
-let s=null,days=7;try{s=JSON.parse(localStorage.getItem("by_session"))}catch{}
+const U="https://dugstoziyhpfzkbapnkf.supabase.co",K="sb_publishable_UU6nQn8Dn_DBhuskhZ5AWg_mXQVAN3v",$=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
+let s=null,days=7,rows=[],stage="all",open=null;try{s=JSON.parse(localStorage.getItem("by_session"))}catch{}
+const STAGE={new:"New",talking:"Talking",trying:"Trying",paying:"Paying",no:"Not now"},SRC={facebook:"Facebook",instagram:"Instagram",whatsapp:"WhatsApp",google:"Google",direct:"Direct",other:"Other"};
 const keep=v=>{s=v;v?localStorage.setItem("by_session",JSON.stringify({access_token:v.access_token,refresh_token:v.refresh_token,expires_at:v.expires_at})):localStorage.removeItem("by_session")};
 const auth=(type,body)=>fetch(`${U}/auth/v1/token?grant_type=${type}`,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(body)});
 const show=ok=>{$("login").hidden=ok;$("page").hidden=!ok};
 let renewing=null;
 const renew=()=>renewing||=auth("refresh_token",{refresh_token:s.refresh_token}).then(async r=>{if(r.ok)keep(await r.json());else if(r.status<500){keep(null);show(false);throw Error("out")}else throw Error("net")}).finally(()=>renewing=null);
-async function call(path,o={}){if(s.expires_at*1000<Date.now()+60000)await renew();const r=await fetch(`${U}/rest/v1/${path}`,{...o,headers:{apikey:K,Authorization:`Bearer ${s.access_token}`,"Content-Type":"application/json",...o.headers}});if(!r.ok)throw Error(r.status);return r.status===204?null:r.json()}
+async function call(path,o={}){if(s.expires_at*1000<Date.now()+60000)await renew();const r=await fetch(`${U}/rest/v1/${path}`,{...o,headers:{apikey:K,Authorization:`Bearer ${s.access_token}`,"Content-Type":"application/json",...o.headers}});if(!r.ok)throw Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
 const tag=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const TEAM={"1":"Works alone"},SRC={facebook:"Facebook",instagram:"Instagram",whatsapp:"WhatsApp",google:"Google",direct:"Direct",other:"Other"};
-const when=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
-async function load(){if(!s)return;
- try{const [t,l]=await Promise.all([call("rpc/visit_totals",{method:"POST",body:JSON.stringify({days})}),call("salon_requests?select=*&order=created_at.desc&limit=200")]);$("pmsg").textContent="";
- for(const k of ["visitors","app","asked"])$("n-"+k).textContent=t[k].toLocaleString("en-GB");
- const so=Object.entries(t.sources).sort((a,b)=>b[1]-a[1]),max=so[0]?.[1]||1;
- $("sources").replaceChildren(...(so.length?so.map(([k,n])=>{const r=tag("div","src"),bar=tag("div"),i=tag("i");i.style.width=n/max*100+"%";bar.append(i);r.append(tag("span","",SRC[k]),bar,tag("b","",n));return r}):[tag("p","empty","No visits yet")]));
- $("salons").replaceChildren(...(l.length?l.map(row):[tag("p","empty","No salons yet")]));
- }catch(e){if(s)$("pmsg").textContent="Couldn’t load. Check your internet and try again."}}
-function row(x){const r=tag("div","sal"),a=tag("div","act"),wa=tag("a","pill go","WhatsApp"),done=tag("button","pill",x.contacted?"Done ✓":"Mark done"),del=tag("button","pill del","Delete");
- wa.href=`https://wa.me/${x.phone.slice(1)}?text=${encodeURIComponent(`Hello ${x.name.split(" ")[0]}, thank you for asking about Beyoula for ${x.salon}.`)}`;wa.target="_blank";wa.rel="noopener";
- done.setAttribute("aria-pressed",x.contacted);
- done.onclick=()=>change(()=>call(`salon_requests?id=eq.${x.id}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({contacted:!x.contacted})}));
- del.onclick=()=>{if(confirm(`Delete ${x.salon}? This can’t be undone.`))change(()=>call(`salon_requests?id=eq.${x.id}`,{method:"DELETE"}))};
- a.append(wa,done,del);r.append(tag("strong","",x.salon),tag("time","",when(x.created_at)),tag("p","",`${x.name}, ${x.phone}`),tag("p","",SRC[x.source]),tag("p","",TEAM[x.team]||`${x.team.replace("-","–")} people`),a);return r}
-async function change(f){try{await f();await load()}catch{$("pmsg").textContent="That didn’t save. Try again."}}
-const pick=()=>document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===days));
-document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{days=+b.dataset.d;pick();load()});pick();
+const cedi=n=>"₵"+n.toLocaleString("en-GB"),day=(d,o={day:"numeric",month:"short"})=>new Date(d).toLocaleDateString("en-GB",{timeZone:"UTC",...o});
+const when=t=>new Date(t).toDateString()===new Date().toDateString()?new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):day(t);
+const nice=p=>p.startsWith("+233")?`0${p.slice(4,6)} ${p.slice(6,9)} ${p.slice(9)}`:p;
+const full=v=>{const d=v.replace(/[^\d+]/g,"").replace(/^00/,"+");const n=/^0\d{9}$/.test(d)?"+233"+d.slice(1):/^233\d{9}$/.test(d)?"+"+d:d.replace(/^\+2330(\d{9})$/,"+233$1");return n.startsWith("+233")?(/^\+233\d{9}$/.test(n)?n:""):/^\+[1-9]\d{7,14}$/.test(n)?n:""};
+const empty=(a,b)=>{const e=tag("div","empty");e.append(tag("strong","",a),b||"");return e};
+function row(x){const r=tag("button","row");r.type="button";r.onclick=()=>edit(x);
+ r.append(tag("span","av",x.salon.trim()[0].toUpperCase()),tag("strong","",x.salon),tag("span","st "+x.stage,STAGE[x.stage]),tag("span","who",x.name),tag("span","on",when(x.created_at)),tag("span","ph",nice(x.phone)),tag("span","tm",x.team==="1"?"Alone":x.team.replace("-","–")),tag("span","fr",SRC[x.source]),tag("span","pr",x.monthly?cedi(x.monthly):"–"));return r}
+function draw(){const n=k=>rows.filter(r=>r.stage===k).length;
+ $("income").textContent=cedi(rows.filter(r=>r.stage==="paying").reduce((a,r)=>a+r.monthly,0));
+ $("stages").replaceChildren(...["new","talking","trying","paying"].map(k=>{const b=tag("button");b.type="button";b.append(tag("b","",n(k)),tag("span","",STAGE[k]));b.onclick=()=>{stage=k;$("q").value="";view("salons");draw()};return b}));
+ const w=rows.filter(r=>r.stage==="new");$("waiting").replaceChildren(...(w.length?w.slice(0,4).map(row):[empty("All clear","New salons will show here.")]));
+ $("chips").replaceChildren(...["all",...Object.keys(STAGE)].map(k=>{const b=tag("button","",(k==="all"?"All":STAGE[k])+" "+(k==="all"?rows.length:n(k)));b.type="button";b.setAttribute("aria-pressed",k===stage);b.onclick=()=>{stage=k;draw()};return b}));
+ const q=$("q").value.trim().toLowerCase(),dq=q.replace(/\D/g,"").replace(/^0/,""),l=rows.filter(r=>(stage==="all"||r.stage===stage)&&(!q||`${r.salon} ${r.name} ${r.note}`.toLowerCase().includes(q)||dq.length>2&&r.phone.includes(dq)));
+ $("cols").style.display=l.length?"":"none";
+ $("list").replaceChildren(...(l.length?l.map(row):[rows.length?empty("Nothing found","Try another name or stage."):empty("No salons yet","Share your link, or add one with +.")]))}
+function visits(t){for(const k of ["visitors","app","asked"])$("n-"+k).textContent=t[k].toLocaleString("en-GB");
+ const d=t.by_day||[],m=Math.max(1,...d.map(x=>x.n));$("chart").hidden=days===1;
+ $("bars").replaceChildren(...d.map(x=>{const i=tag("i"),l=`${day(x.d)}: ${x.n}`;i.style.setProperty("--h",x.n/m*100+"%");i.dataset.t=l;i.tabIndex=0;i.setAttribute("role","img");i.setAttribute("aria-label",l+" visits");return i}));
+ if(d.length)$("dates").replaceChildren(tag("span","",day(d[0].d)),tag("span","","Today"));
+ const so=Object.entries(t.sources).sort((a,b)=>b[1]-a[1]),mx=so[0]?.[1]||1;
+ $("sources").replaceChildren(...(so.length?so.map(([k,n])=>{const r=tag("div","src"),b=tag("div"),i=tag("i");i.style.width=n/mx*100+"%";b.append(i);r.append(tag("span","",SRC[k]),b,tag("b","",n));return r}):[empty("No visits yet")]))}
+async function load(){if(!s)return;const d=days;try{const [t,l]=await Promise.all([call("rpc/visit_totals",{method:"POST",body:JSON.stringify({days})}),call("salon_requests?select=*&order=created_at.desc&limit=1000")]);$("pmsg").textContent="";rows=l;draw();if(d===days)visits(t)}catch(e){if(s)$("pmsg").textContent="Couldn’t load. Check your internet and try again."}}
+function view(v){for(const k of ["home","salons"])$("v-"+k).hidden=k!==v;all("[data-v]").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));scrollTo(0,0)}
+all("[data-v]").forEach(b=>b.onclick=()=>{if(b.dataset.v==="salons"){stage="all";$("q").value="";draw()}view(b.dataset.v)});
+const mark=()=>all("[data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===days));all("[data-d]").forEach(b=>b.onclick=()=>{days=+b.dataset.d;mark();load()});mark();
+$("q").oninput=draw;
+$("pick").innerHTML=Object.entries(STAGE).map(([k,v])=>`<label><input type="radio" name="stage" value="${k}"><span>${v}</span></label>`).join("");
+$("s-source").innerHTML=Object.entries(SRC).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+let was="";const form=()=>JSON.stringify([...["monthly","note","salon","name","phone","team","source"].map(k=>$("s-"+k).value),$("sf").stage.value]);
+function edit(x){open=x;$("dt").textContent=x?x.salon:"Add a salon";$("act").hidden=$("del").hidden=$("sent").hidden=!x;$("smsg").textContent="";const v=x||{salon:"",name:"",phone:"",team:"2-4",source:"other",stage:"talking",monthly:0,note:""};
+ for(const k of ["salon","name","note","team","source"])$("s-"+k).value=v[k];$("s-phone").value=v.phone?nice(v.phone):"";$("s-monthly").value=v.monthly||"";$("sf").stage.value=v.stage;
+ if(x){$("sent").textContent=`Added ${day(x.created_at,{day:"numeric",month:"long",year:"numeric"})}`;$("wa").href=`https://wa.me/${x.phone.slice(1)}?text=${encodeURIComponent(`Hello ${x.name.split(" ")[0]}, thank you for asking about Beyoula for ${x.salon}.`)}`;$("call").href="tel:"+x.phone}
+ const who=["s-salon","s-name","s-phone","s-team"].map(k=>$(k).closest(".sheet>*")),deal=[$("pick").parentNode,$("s-monthly").parentNode,$("s-note").parentNode];$("smsg").before(...(x?[...deal,...who]:[...who,...deal]));
+ was=form();$("dlg").showModal();$("dlg").scrollTop=0;if(!x)$("s-salon").focus()}
+const shut=()=>{if(form()===was||confirm("Close without saving?"))$("dlg").close()};
+$("add").onclick=()=>edit(null);$("close").onclick=shut;$("dlg").oncancel=e=>{e.preventDefault();shut()};$("dlg").onclick=e=>{if(e.target===$("dlg"))shut()};
+$("sf").onsubmit=async e=>{e.preventDefault();const b={salon:$("s-salon").value.trim(),name:$("s-name").value.trim(),phone:full($("s-phone").value),team:$("s-team").value,source:$("s-source").value,stage:$("sf").stage.value,monthly:+$("s-monthly").value.replace(/[,\s]/g,"")||0,note:$("s-note").value.trim()};
+ const bad=b.salon.length<2?["s-salon","Enter the salon’s name."]:b.name.length<2?["s-name","Enter the owner’s name."]:!b.phone?["s-phone","Check the number. It should look like 024 000 0000."]:!/^[\d,\s]*$/.test($("s-monthly").value)||b.monthly>100000?["s-monthly","Enter the price as a whole number, like 200."]:null;
+ if(bad){$("smsg").textContent=bad[1];$(bad[0]).focus();return}
+ $("save").disabled=true;$("save").textContent="Saving…";$("smsg").textContent="";
+ try{open?await call(`salon_requests?id=eq.${open.id}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)}):await call("salon_requests",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(b)});$("dlg").close();load()}catch{$("smsg").textContent="That didn’t save. Try again."}
+ $("save").disabled=false;$("save").textContent="Save"};
+$("del").onclick=async()=>{if(!confirm(`Delete ${open.salon}? This can’t be undone.`))return;try{await call(`salon_requests?id=eq.${open.id}`,{method:"DELETE"});$("dlg").close();load()}catch{$("smsg").textContent="That didn’t delete. Try again."}};
 $("login").onsubmit=async e=>{e.preventDefault();$("lmsg").textContent="";try{const r=await auth("password",{email:$("email").value.trim(),password:$("pass").value});if(!r.ok){$("lmsg").textContent=r.status===400?"That email or password isn’t right.":"Couldn’t log in. Try again soon.";return}keep(await r.json());$("pass").value="";localStorage.setItem("by_owner","1");show(true);load()}catch{$("lmsg").textContent="No internet. Try again."}};
-$("out").onclick=()=>{fetch(`${U}/auth/v1/logout?scope=local`,{method:"POST",headers:{apikey:K,Authorization:`Bearer ${s?.access_token}`}}).catch(()=>{});keep(null);show(false)};
-show(!!s);load();setInterval(()=>{if(!document.hidden)load()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+$("out").onclick=()=>{fetch(`${U}/auth/v1/logout?scope=local`,{method:"POST",headers:{apikey:K,Authorization:`Bearer ${s?.access_token}`}}).catch(()=>{});keep(null);rows=[];draw();show(false)};
+show(!!s);view("home");load();const quiet=()=>{if(!document.hidden&&!$("dlg").open)load()};setInterval(quiet,60000);document.addEventListener("visibilitychange",quiet);
 </script>
 </body>
 </html>
