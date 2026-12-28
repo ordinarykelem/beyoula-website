@@ -1,0 +1,1 @@
+import{j as r,a4 as o}from"./ui-CvR3v7yg.js";import{c as t}from"./index-BU21DUNR.js";const m=({n:a,className:i})=>r.jsx("span",{role:"img","aria-label":`${a} out of 5 stars`,className:t("inline-flex shrink-0 gap-0.5 text-primary",i),children:[1,2,3,4,5].map(s=>r.jsx(o,{weight:"fill",className:t("h-4 w-4",s>Math.round(a)&&"opacity-25")},s))});export{m as S};
