@@ -1,0 +1,1 @@
+import{a as s}from"./vendor-lwZ2sX9K.js";import{s as u}from"./client-DGBQ29ag.js";function f(a){const[o,i]=s.useState({});return s.useEffect(()=>{let r=!0;return u.from("services_gallery").select("id, name, image_url").then(({data:t})=>{r&&t&&i(Object.fromEntries(t.filter(e=>e.image_url).flatMap(e=>[[e.id,e.image_url],[e.name,e.image_url]])))}),()=>{r=!1}},[a]),o}export{f as u};
